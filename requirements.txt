@@ -1,0 +1,4 @@
+playwright
+opencv-contrib-python
+numpy
+openai
