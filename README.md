@@ -65,7 +65,7 @@ Submissions are rendered headless in Chromium via Playwright at a fixed `1280×8
 Clone the repository and re-run the deterministic Playwright + OpenCV grader offline against all committed HTML submissions in ~10 seconds (no API key required):
 
 ```bash
-git clone [https://github.com/jerryc310/AmazingAILab.git](https://github.com/jerryc310/AmazingAILab.git)
+git clone https://github.com/jerryc310/AmazingAILab.git
 cd AmazingAILab
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
