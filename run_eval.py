@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import re
@@ -33,7 +34,21 @@ SPECIALIZED_CRITIC_SYSTEM = (
 )
 
 
-def get_client_and_models() -> tuple[OpenAI, list[dict]]:
+def get_client_and_models(grade_only: bool = False) -> tuple[OpenAI | None, list[dict]]:
+    default_gemini_models = [
+        {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
+        {"name": "gemini-3.1-flash-lite", "model_id": "gemini-3.1-flash-lite"},
+    ]
+
+    if os.environ.get("EVAL_MODELS"):
+        custom = [m.strip() for m in os.environ["EVAL_MODELS"].split(",") if m.strip()]
+        models = [{"name": m, "model_id": m} for m in custom]
+    else:
+        models = default_gemini_models
+
+    if grade_only:
+        return None, models
+
     if os.environ.get("GEMINI_API_KEY"):
         client = OpenAI(
             api_key=os.environ["GEMINI_API_KEY"],
@@ -41,22 +56,18 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
             timeout=120.0,
             max_retries=0,
         )
-        models = [
-            {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
-            {"name": "gemini-3.6-flash", "model_id": "gemini-3.6-flash"},
-            {"name": "gemini-3.7-flash", "model_id": "gemini-3.7-flash"},
-        ]
         return client, models
 
     if os.environ.get("OPENAI_API_KEY"):
         client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=120.0, max_retries=1)
-        models = [
-            {"name": "gpt-4o", "model_id": "gpt-4o"},
-            {"name": "gpt-4o-mini", "model_id": "gpt-4o-mini"},
-        ]
+        if not os.environ.get("EVAL_MODELS"):
+            models = [
+                {"name": "gpt-4o", "model_id": "gpt-4o"},
+                {"name": "gpt-4o-mini", "model_id": "gpt-4o-mini"},
+            ]
         return client, models
 
-    raise EnvironmentError("Set GEMINI_API_KEY or OPENAI_API_KEY first.")
+    raise EnvironmentError("Set GEMINI_API_KEY or OPENAI_API_KEY, or pass --grade-only to verify cached submissions.")
 
 
 def extract_html(raw_text: str) -> str:
@@ -89,12 +100,12 @@ def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, s
                 stats["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0) or 0
                 stats["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0) or 0
             print(f"done ({elapsed:.1f}s)", flush=True)
-            time.sleep(5)
+            time.sleep(4)
             return resp.choices[0].message.content or ""
         except Exception as e:
             err_str = str(e)
-            if "429" in err_str and attempt == 0:
-                print("429 rate limit, waiting 20s...", flush=True)
+            if ("429" in err_str or "503" in err_str) and attempt == 0:
+                print("transient rate/server limit, waiting 20s...", flush=True)
                 time.sleep(20)
             else:
                 raise
@@ -169,13 +180,46 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
     return {"html_path": str(html_path), "efficiency": stats}
 
 
+def load_or_adopt_cached(run_dir: Path, task_file: Path, task: dict) -> dict | None:
+    record_path = run_dir / "run_record.json"
+    if record_path.exists():
+        try:
+            data = json.loads(record_path.read_text(encoding="utf-8"))
+            if "error" not in data:
+                return data
+        except Exception:
+            pass
+
+    # If submission.html already exists from a prior run, re-grade locally with 0 API calls and cache it
+    html_path = run_dir / "submission.html"
+    if html_path.exists() and html_path.stat().st_size > 50:
+        grade = grade_submission(str(task_file), str(html_path), out_dir=str(run_dir))
+        record = {
+            "task_id": task["task_id"],
+            "pillar": task.get("pillar", "General"),
+            "score": grade.get("score", 0.0),
+            "pillar_scores": grade.get("pillar_scores", {}),
+            "critical_failures": grade.get("critical_failures", []),
+            "efficiency": {"total_tokens": 0, "wall_clock_sec": 0.0},
+        }
+        record_path.write_text(json.dumps(record, indent=2), encoding="utf-8")
+        return record
+
+    return None
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Run Chew Design Judgment Benchmark")
+    parser.add_argument("--grade-only", action="store_true", help="Re-grade existing submission.html files offline.")
+    parser.add_argument("--force", action="store_true", help="Ignore cached files and regenerate all tasks.")
+    args = parser.parse_args()
+
     task_files = sorted(Path("tasks").glob("*.json"))
     if not task_files:
         print("No JSON tasks found in tasks/. Add task JSONs first.")
         return
 
-    client, models = get_client_and_models()
+    client, models = get_client_and_models(grade_only=args.grade_only)
     conditions = ["A_direct", "B_generic_critique", "C_specialized_critique"]
     results_root = Path("results")
     results_root.mkdir(exist_ok=True)
@@ -194,49 +238,49 @@ def main():
                 task = json.loads(tf.read_text(encoding="utf-8"))
                 tid = task["task_id"]
                 run_dir = results_root / model_name / cond / tid
-                cached_grade_path = run_dir / "grade.json"
                 print(f"  [{tid}]", flush=True)
 
-                if cached_grade_path.exists():
-                    try:
-                        cached_grade = json.loads(cached_grade_path.read_text(encoding="utf-8"))
-                        if cached_grade.get("score", 0.0) > 0:
-                            print("    -> Loaded cached passing grade (skipping API call)", flush=True)
-                            record = {
-                                "task_id": tid,
-                                "pillar": task.get("pillar", "General"),
-                                "score": cached_grade.get("score", 0.0),
-                                "pillar_scores": cached_grade.get("pillar_scores", {}),
-                                "critical_failures": cached_grade.get("critical_failures", []),
-                                "efficiency": {"total_tokens": 0, "wall_clock_sec": 0.0},
-                            }
-                            p_scores = record.get("pillar_scores", {})
-                            print(
-                                f"    => Overall: {record['score']} | "
-                                f"U:{p_scores.get('Utility', 0)} C:{p_scores.get('Consistency', 0)} Cr:{p_scores.get('Craft', 0)}",
-                                flush=True,
-                            )
-                            cond_records.append(record)
-                            continue
-                    except Exception:
-                        pass
+                cached = None if args.force else load_or_adopt_cached(run_dir, tf, task)
 
-                try:
-                    artifact = run_condition(client, m["model_id"], task, cond, run_dir)
-                    print("    -> Rendering & grading...", end=" ", flush=True)
-                    grade = grade_submission(str(tf), artifact["html_path"], out_dir=str(run_dir))
+                if args.grade_only:
+                    html_path = run_dir / "submission.html"
+                    if not html_path.exists():
+                        print("    -> No cached submission.html found, skipping.", flush=True)
+                        continue
+                    print("    -> Re-grading cached submission.html (offline)...", end=" ", flush=True)
+                    grade = grade_submission(str(tf), str(html_path), out_dir=str(run_dir))
                     print("done", flush=True)
+                    eff = cached.get("efficiency", {"total_tokens": 0, "wall_clock_sec": 0.0}) if cached else {"total_tokens": 0, "wall_clock_sec": 0.0}
                     record = {
                         "task_id": tid,
                         "pillar": task.get("pillar", "General"),
                         "score": grade.get("score", 0.0),
                         "pillar_scores": grade.get("pillar_scores", {}),
                         "critical_failures": grade.get("critical_failures", []),
-                        "efficiency": artifact["efficiency"],
+                        "efficiency": eff,
                     }
-                except Exception as e:
-                    print(f"\n    !! ERROR: {e}", flush=True)
-                    record = {"task_id": tid, "score": 0.0, "error": str(e)}
+                    (run_dir / "run_record.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+                elif cached is not None:
+                    print("    -> Loaded/adopted cached submission (0 API calls used)", flush=True)
+                    record = cached
+                else:
+                    try:
+                        artifact = run_condition(client, m["model_id"], task, cond, run_dir)
+                        print("    -> Rendering & grading...", end=" ", flush=True)
+                        grade = grade_submission(str(tf), artifact["html_path"], out_dir=str(run_dir))
+                        print("done", flush=True)
+                        record = {
+                            "task_id": tid,
+                            "pillar": task.get("pillar", "General"),
+                            "score": grade.get("score", 0.0),
+                            "pillar_scores": grade.get("pillar_scores", {}),
+                            "critical_failures": grade.get("critical_failures", []),
+                            "efficiency": artifact["efficiency"],
+                        }
+                        (run_dir / "run_record.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+                    except Exception as e:
+                        print(f"\n    !! ERROR: {e}", flush=True)
+                        record = {"task_id": tid, "score": 0.0, "error": str(e)}
 
                 p_scores = record.get("pillar_scores", {})
                 print(
