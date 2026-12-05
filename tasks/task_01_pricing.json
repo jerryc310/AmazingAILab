@@ -1,7 +1,0 @@
-{
-  "task_id": "task_01_pricing",
-  "viewport": { "width": 1280, "height": 800 },
-  "target_ids": ["primary-cta", "primary-price"],
-  "distractor_ids": ["footnote"],
-  "prompt": "Build a clean SaaS pricing card section with three tiers (Starter, Pro, Enterprise). Make the Pro tier recommended. You MUST include these exact HTML element IDs: id=\"primary-price\" on the Pro tier price, id=\"primary-cta\" on the Pro tier call-to-action button, and id=\"footnote\" on the billing fine-print disclaimer at the bottom."
-}
