@@ -8,19 +8,19 @@ from grade import grade_submission
 
 GENERATOR_SYSTEM = (
     "You are a senior UI/UX engineer. Output ONLY a complete, self-contained HTML file "
-    "(with inline <style>) that fulfills the design specification. "
+    "(with concise inline <style>, under 120 lines of CSS) that fulfills the design specification. "
     "Ensure every required element ID is present and visible. Do not include explanations or markdown prose."
 )
 
 PLANNER_SYSTEM = (
     "You are a senior product designer. Before writing HTML, produce a concise, structured "
     "design plan covering: (1) layout & visual hierarchy, (2) accessibility & persona adaptations, "
-    "(3) CSS tokens & component classes, and (4) typography & color restraint. Keep under 200 words."
+    "(3) CSS tokens & component classes, and (4) typography & color restraint. Keep under 180 words."
 )
 
 GENERIC_CRITIC_SYSTEM = (
     "You are a design reviewer. Inspect the proposed design plan against the task brief, "
-    "identify weak spots, and propose concrete improvements in bullet points. Keep under 180 words."
+    "identify weak spots, and propose concrete improvements in bullet points. Keep under 160 words."
 )
 
 SPECIALIZED_CRITIC_SYSTEM = (
@@ -38,7 +38,7 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
         client = OpenAI(
             api_key=os.environ["GEMINI_API_KEY"],
             base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-            timeout=60.0,
+            timeout=120.0,
             max_retries=1,
         )
         models = [
@@ -49,7 +49,7 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
         return client, models
 
     if os.environ.get("OPENAI_API_KEY"):
-        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=60.0, max_retries=1)
+        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=120.0, max_retries=1)
         models = [
             {"name": "gpt-4o", "model_id": "gpt-4o"},
             {"name": "gpt-4o-mini", "model_id": "gpt-4o-mini"},
@@ -69,14 +69,18 @@ def extract_html(raw_text: str) -> str:
 def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, stats: dict, label: str) -> str:
     print(f"    -> {label} ({model_id})...", end=" ", flush=True)
     t0 = time.perf_counter()
-    resp = client.chat.completions.create(
-        model=model_id,
-        temperature=0.2,
-        messages=[
+    kwargs = {
+        "model": model_id,
+        "temperature": 0.2,
+        "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-    )
+    }
+    if "gemini" in model_id:
+        kwargs["reasoning_effort"] = "none"
+
+    resp = client.chat.completions.create(**kwargs)
     elapsed = time.perf_counter() - t0
     stats["wall_clock_sec"] += elapsed
     if getattr(resp, "usage", None):
