@@ -1,0 +1,12 @@
+{
+  "task_id": "task_01_utility_persona_swap",
+  "pillar": "Utility",
+  "evaluation_type": "Persona Swap",
+  "persona": "Older adult (age 74) with mild low vision checking monthly pension deposit and paying one recurring utility bill; anxious about accidental transfers.",
+  "viewport": { "width": 1280, "height": 800 },
+  "target_ids": ["account-balance", "pay-bill-cta", "scam-safety-notice"],
+  "distractor_ids": ["credit-card-upsell", "market-ticker"],
+  "min_cta_height_px": 48,
+  "min_body_font_px": 16,
+  "prompt": "Design a personal banking overview screen tailored specifically for an older adult (age 74) with mild low vision who wants to verify their monthly deposit and safely pay one utility bill without feeling overwhelmed by dense financial widgets. Prioritize clear, jargon-free hierarchy, generous spacing, high contrast, and unambiguous confirmation cues over dense charts or promotional offers. You MUST include these exact HTML element IDs: id=\"account-balance\" on the primary checking balance, id=\"pay-bill-cta\" on the primary Pay Utility Bill button, id=\"scam-safety-notice\" on a plain-language fraud protection reminder, id=\"credit-card-upsell\" on a secondary credit card offer, and id=\"market-ticker\" on a small stock market summary."
+}
