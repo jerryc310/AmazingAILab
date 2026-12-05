@@ -1,0 +1,50 @@
+### Design Plan
+
+**1. Layout & Visual Hierarchy**
+A single-column "focused checkout" layout. The error banner sits at the top, followed by the order summary (highlighting `order-total`). The payment form is central, with the `retry-payment-btn` as the primary CTA. Secondary elements (`promo-upsell`, `newsletter-popup`) are visually de-emphasized using lower contrast and smaller scale at the bottom.
+
+**2. Accessibility & Personas**
+*   **Error Handling:** `payment-error-alert` uses `role="alert"` for screen readers.
+*   **Keyboard Navigation:** Logical tab order: Error -> Form Fields -> Retry Button.
+*   **Persona:** Users in a high-stress state (declined payment) need clear, actionable recovery steps, not distractions.
+
+**3. CSS Tokens & Component Classes**
+*   `--color-error`: #d32f2f (Alerts)
+*   `--color-primary`: #0056b3 (Buttons)
+*   `.card-container`: Max-width 480px, centered.
+*   `.text-muted`: For secondary content.
+
+**4. Typography & Color Restraint**
+*   **Type:** Sans-serif (Inter/System), high contrast.
+*   **Color:** Monochromatic palette (grays) with red for errors and blue for the primary action. No decorative colors.
+
+***
+
+### HTML Implementation
+
+```html
+<main class="checkout-container">
+  <div id="payment-error-alert" role="alert" class="alert-banner">
+    <h3>Payment Declined</h3>
+    <p>Your security code (CVV) has expired. Please update it to proceed.</p>
+  </div>
+
+  <section class="order-summary">
+    <p>Total to pay: <strong id="order-total">$124.50</strong></p>
+  </section>
+
+  <form class="payment-form">
+    <label for="cvv">Update Security Code</label>
+    <input type="text" id="cvv" placeholder="123" required>
+    <button type="submit" id="retry-payment-btn">Retry Payment</button>
+  </form>
+
+  <aside id="promo-upsell" class="secondary-content">
+    <p>Refer a friend for $10 off your next order.</p>
+  </aside>
+
+  <footer id="newsletter-popup" class="secondary-content">
+    <p>Sign up for our newsletter for updates.</p>
+  </footer>
+</main>
+```

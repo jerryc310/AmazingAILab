@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Banking Overview</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; color: #1a1a1a; background: #f4f4f4; margin: 0; padding: 20px; font-size: 18px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1, h2 { color: #004a99; margin-top: 0; }
+        .balance-card { background: #eef6ff; padding: 25px; border-radius: 8px; border: 2px solid #004a99; margin-bottom: 30px; }
+        #account-balance { font-size: 3rem; font-weight: bold; color: #004a99; display: block; }
+        .btn { display: block; width: 100%; padding: 20px; font-size: 1.25rem; font-weight: bold; text-align: center; border-radius: 8px; text-decoration: none; cursor: pointer; border: none; }
+        #pay-bill-cta { background: #2e7d32; color: white; margin-bottom: 30px; }
+        #pay-bill-cta:hover { background: #1b5e20; }
+        #scam-safety-notice { background: #fff3e0; border-left: 5px solid #ef6c00; padding: 15px; margin-bottom: 30px; font-size: 0.95rem; }
+        #credit-card-upsell { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #555; }
+        #market-ticker { font-size: 0.85rem; color: #666; text-align: center; border-top: 1px solid #eee; padding-top: 15px; }
+        .deposit-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .label { color: #555; }
+        .amount { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome, User</h1>
+    
+    <div class="balance-card">
+        <label>Checking Account Balance</label>
+        <span id="account-balance">$4,250.00</span>
+    </div>
+
+    <h2>Recent Deposit</h2>
+    <div class="deposit-row">
+        <span class="label">Social Security Deposit</span>
+        <span class="amount">+$1,850.00</span>
+    </div>
+
+    <h2 style="margin-top: 30px;">Pay Your Bills</h2>
+    <a href="#" id="pay-bill-cta">Pay Utility Bill</a>
+
+    <div id="scam-safety-notice">
+        <strong>Safety Reminder:</strong> We will never call or text you to ask for your password or a verification code. If someone asks for these, please hang up immediately.
+    </div>
+
+    <div id="credit-card-upsell">
+        <p><strong>Optional:</strong> Learn about our low-interest credit card options.</p>
+    </div>
+
+    <div id="market-ticker">
+        Market Summary: S&P 500 +0.4% | Dow Jones +0.2%
+    </div>
+</div>
+
+</body>
+</html>

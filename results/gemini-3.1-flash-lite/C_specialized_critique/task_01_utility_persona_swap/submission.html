@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Overview</title>
+    <style>
+        :root {
+            --color-primary: #004a99;
+            --color-bg: #f4f4f4;
+            --color-text: #1a1a1a;
+            --color-muted: #555;
+            --color-border: #ccc;
+            --color-info-border: #4a5568;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 2rem;
+            --font-base: 1.25rem;
+        }
+        body { font-family: system-ui, sans-serif; line-height: 1.6; font-size: var(--font-base); max-width: 600px; margin: 0 auto; padding: var(--spacing-md); background: var(--color-bg); color: var(--color-text); }
+        .card { background: white; padding: var(--spacing-lg); border-radius: 12px; margin-bottom: var(--spacing-md); border: 1px solid var(--color-border); }
+        h1 { font-size: 1rem; color: var(--color-muted); margin: 0 0 var(--spacing-sm) 0; text-transform: uppercase; letter-spacing: 0.05em; }
+        #account-balance { font-size: 3rem; font-weight: 800; color: var(--color-primary); margin-bottom: var(--spacing-sm); }
+        #pay-bill-cta { display: block; width: 100%; padding: var(--spacing-lg); font-size: 1.5rem; font-weight: bold; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; text-align: center; }
+        #pay-bill-cta:focus { outline: 4px solid #ffbf47; outline-offset: 2px; }
+        #scam-safety-notice { border: 2px solid var(--color-info-border); padding: var(--spacing-md); background: #f8fafc; border-radius: 8px; }
+        #scam-safety-notice strong { display: block; margin-bottom: var(--spacing-sm); color: var(--color-info-border); }
+        #credit-card-upsell, #market-ticker { color: var(--color-muted); font-size: 0.9rem; margin-top: var(--spacing-lg); opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <section class="card">
+        <h1>Checking Account Balance</h1>
+        <div id="account-balance" role="text" aria-label="Current balance is 4,250 dollars">$4,250.00</div>
+    </section>
+
+    <section class="card">
+        <button id="pay-bill-cta">Pay Utility Bill</button>
+    </section>
+
+    <section id="scam-safety-notice" class="card">
+        <strong>Safety Reminder</strong>
+        We will never call or text you asking for your password, PIN, or verification codes. If you receive such a request, please hang up immediately.
+    </section>
+
+    <footer style="margin-top: var(--spacing-lg);">
+        <div id="market-ticker">Market Summary: S&P 500 +0.2%</div>
+        <div id="credit-card-upsell">View our latest credit card offers.</div>
+    </footer>
+
+</body>
+</html>

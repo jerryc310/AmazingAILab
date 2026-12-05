@@ -1,0 +1,45 @@
+### Design Plan: Notification Preferences
+
+**1. Layout & Visual Hierarchy**
+The screen uses a single-column layout centered on a max-width container. A `ds-card` houses the primary settings list, establishing a clear separation from the background. Visual hierarchy is achieved via font-weight contrast between section headers and toggle labels.
+
+**2. Accessibility & Persona Adaptations**
+Toggles will use `<input type="checkbox" role="switch">` for screen reader compatibility. Focus states will be explicitly defined using `--ds-accent` with a 2px offset to ensure keyboard navigability. High-contrast text ratios (WCAG AA) are maintained using `--ds-ink` on `--ds-surface`.
+
+**3. CSS Tokens & Component Classes**
+*   **Root:** `--ds-bg: #F8FAFC; --ds-surface: #FFFFFF; --ds-ink: #0F172A; --ds-accent: #1D4ED8; --ds-radius: 8px;`
+*   **Components:** `.ds-card` (padding: 24px; border-radius: var(--ds-radius); background: var(--ds-surface);), `.ds-btn-primary` (background: var(--ds-accent); color: white; border-radius: var(--ds-radius);).
+
+**4. Typography & Color Restraint**
+System sans-serif stack. Color palette is strictly limited to the provided variables to ensure brand consistency. No secondary colors or decorative borders allowed.
+
+***
+
+```html
+<style>
+  :root {
+    --ds-bg: #F8FAFC;
+    --ds-surface: #FFFFFF;
+    --ds-ink: #0F172A;
+    --ds-accent: #1D4ED8;
+    --ds-radius: 8px;
+  }
+  body { background: var(--ds-bg); color: var(--ds-ink); font-family: sans-serif; padding: 2rem; }
+  .ds-card { background: var(--ds-surface); padding: 24px; border-radius: var(--ds-radius); margin-bottom: 1rem; }
+  .ds-btn-primary { background: var(--ds-accent); color: white; padding: 10px 20px; border: none; border-radius: var(--ds-radius); cursor: pointer; }
+  .setting-row { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+</style>
+
+<div class="ds-card">
+  <h2>Notification Preferences</h2>
+  <div class="setting-row">
+    <label for="critical-alerts-toggle">Security & Billing Alerts</label>
+    <input type="checkbox" id="critical-alerts-toggle" role="switch" checked>
+  </div>
+  <button id="save-preferences-btn" class="ds-btn-primary">Save Preferences</button>
+</div>
+
+<footer id="legacy-footer">
+  <p>Manage your workspace notification settings.</p>
+</footer>
+```

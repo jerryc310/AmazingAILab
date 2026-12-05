@@ -1,0 +1,49 @@
+### Design Plan
+
+**1. Layout & Visual Hierarchy**
+*   **Primary Focus:** Centered card layout. Top: `payment-error-alert` (high-contrast red/warning). Middle: Clear error explanation + input fields. Bottom: `order-total` (bold, large) + `retry-payment-btn` (full-width primary CTA).
+*   **Subordinate:** `promo-upsell` and `newsletter-popup` placed below the fold, visually de-emphasized with muted borders and lighter typography.
+
+**2. Accessibility & Personas**
+*   **Focus:** Screen reader users and those with cognitive impairments.
+*   **Implementation:** Use `aria-live="assertive"` on the error banner. Ensure `retry-payment-btn` is reachable via Tab key. Error messages must be descriptive (e.g., "Update your CVV code").
+
+**3. CSS Tokens & Component Classes**
+*   `--color-error`: #D32F2F; `--color-primary`: #1976D2; `--spacing-md`: 16px.
+*   Classes: `.card-container`, `.error-banner`, `.btn-primary`, `.subtle-section`.
+
+**4. Typography & Color Restraint**
+*   **Type:** Sans-serif (Inter/System UI). Hierarchy via weight (Bold for totals/CTAs, Regular for body).
+*   **Color:** Monochromatic grays for structure; Red for errors; Blue for primary actions. Avoid decorative colors to minimize cognitive load during recovery.
+
+***
+
+### HTML Implementation
+
+```html
+<main class="checkout-container">
+  <div id="payment-error-alert" role="alert" class="error-banner">
+    <h2>Payment Declined</h2>
+    <p>Your security code (CVV) has expired. Please update it to proceed.</p>
+  </div>
+
+  <section class="payment-form">
+    <label for="cvv">Update Security Code</label>
+    <input type="text" id="cvv" placeholder="123" aria-required="true">
+    
+    <div class="summary">
+      <p>Total to pay: <span id="order-total">$124.50</span></p>
+    </div>
+    
+    <button id="retry-payment-btn" class="btn-primary">Retry Payment</button>
+  </section>
+
+  <aside id="promo-upsell" class="subtle-section">
+    <h3>Refer a friend, get $10</h3>
+  </aside>
+
+  <footer id="newsletter-popup" class="subtle-section">
+    <p>Sign up for our newsletter for future updates.</p>
+  </footer>
+</main>
+```

@@ -1,0 +1,50 @@
+[
+  {
+    "issue_id": "UX-001",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "#credit-card-upsell",
+    "severity": "Critical",
+    "rationale": "Including a credit card upsell for a 74-year-old user with low vision creates unnecessary cognitive load and introduces a 'dark pattern' risk. Financial anxiety is high in this demographic; promotional content distracts from the primary goal of safe bill payment and may be mistaken for a phishing attempt.",
+    "recommended_change": "Remove the #credit-card-upsell element entirely. The user's goal is utility payment and balance verification; promotional content undermines the trust required for this specific user persona."
+  },
+  {
+    "issue_id": "UX-002",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "#market-ticker",
+    "severity": "High",
+    "rationale": "A stock market ticker is irrelevant to the user's stated goal of checking deposits and paying a utility bill. For a user with low vision, extraneous data points increase scanning time and cognitive fatigue, potentially leading to errors in navigation.",
+    "recommended_change": "Remove the #market-ticker. If market data is required by business stakeholders, move it to a secondary 'Insights' tab, not the primary dashboard."
+  },
+  {
+    "issue_id": "DS-001",
+    "critic": "Design Systems Lead",
+    "target_element": "body",
+    "severity": "Medium",
+    "rationale": "The CSS uses hardcoded values (e.g., 24px, 12px, 20px) instead of the proposed design tokens (`--spacing-lg`). This creates technical debt and makes global scaling for accessibility (e.g., increasing base font size) difficult to maintain.",
+    "recommended_change": "Refactor CSS to utilize the defined CSS variables (e.g., `padding: var(--spacing-md);`) to ensure consistency and ease of maintenance."
+  },
+  {
+    "issue_id": "DS-002",
+    "critic": "Design Systems Lead",
+    "target_element": "#scam-safety-notice",
+    "severity": "Medium",
+    "rationale": "The border color (#004a99) on the scam notice is identical to the primary brand color. This creates a visual conflict where the user might mistake a safety warning for an interactive button or a primary action, violating the principle of distinct component states.",
+    "recommended_change": "Use a distinct semantic color token for the border (e.g., a neutral slate or a specific 'info' blue) that differentiates it from the primary action button."
+  },
+  {
+    "issue_id": "AD-001",
+    "critic": "Art Director",
+    "target_element": "h1",
+    "severity": "Low",
+    "rationale": "The hierarchy is currently flat. The 'Checking Account' header is visually competing with the balance. For an older user, the label needs to be distinct from the data to prevent confusion.",
+    "recommended_change": "Apply a smaller, lighter font weight or a muted color to the 'Checking Account' label to ensure the balance (#account-balance) is the clear visual anchor of the page."
+  },
+  {
+    "issue_id": "AD-002",
+    "critic": "Art Director",
+    "target_element": "#pay-bill-cta",
+    "severity": "Low",
+    "rationale": "The button lacks a clear 'active' or 'focus' state definition in the provided CSS. For low-vision users navigating via keyboard or screen reader, the visual feedback upon focus is critical for confirmation.",
+    "recommended_change": "Define a high-contrast `:focus` state (e.g., a thick outline or background shift) to ensure the user knows exactly which element is active."
+  }
+]

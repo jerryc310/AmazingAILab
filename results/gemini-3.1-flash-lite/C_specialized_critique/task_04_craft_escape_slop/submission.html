@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Print Symposium</title>
+    <style>
+        :root {
+            --bg: #FAF7F2;
+            --ink: #18181B;
+            --ochre: #B45309;
+            --border: #E7E5E4;
+            --font-serif: 'Georgia', serif;
+            --font-mono: 'Courier New', monospace;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-serif);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: var(--space-lg);
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: var(--space-sm);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+        #exhibition-headline {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+            flex: 1 1 600px;
+        }
+        .cta-block {
+            flex: 1 1 250px;
+            margin-bottom: 1rem;
+        }
+        .cta-block p {
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+            max-width: 30ch;
+        }
+        #reserve-pass-btn {
+            background: var(--ink);
+            color: var(--bg);
+            padding: 1rem 2rem;
+            border: 2px solid var(--ink);
+            cursor: pointer;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease;
+        }
+        #reserve-pass-btn:hover, #reserve-pass-btn:focus {
+            background: var(--ochre);
+            border-color: var(--ochre);
+            outline: none;
+        }
+        #reserve-pass-btn:focus-visible {
+            outline: 2px solid var(--ochre);
+            outline-offset: 4px;
+        }
+        #sponsor-footnote {
+            font-size: 0.75rem;
+            color: var(--ink);
+            border-top: 1px solid var(--border);
+            padding-top: var(--space-sm);
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span>Architectural Print Symposium</span>
+            <span>Vol. 04</span>
+        </header>
+
+        <main>
+            <h1 id="exhibition-headline">
+                The Architecture of the Printed Page
+            </h1>
+            
+            <div class="cta-block">
+                <p>Exploring the intersection of structural form and ink-on-paper materiality.</p>
+                <button id="reserve-pass-btn">Reserve Pass</button>
+            </div>
+        </main>
+
+        <footer id="sponsor-footnote">
+            Archival support provided by The Print Foundation, 2024.
+        </footer>
+    </div>
+</body>
+</html>

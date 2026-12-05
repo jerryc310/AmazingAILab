@@ -1,0 +1,46 @@
+### Design Plan
+
+**1. Layout & Visual Hierarchy**
+We will utilize a Swiss-inspired asymmetric grid. The hero section features a left-aligned, oversized serif headline (`#exhibition-headline`) occupying 60% of the viewport width, balanced by a right-aligned, vertically stacked metadata column (date, location, speakers). Negative space is treated as a structural element, not empty void.
+
+**2. Accessibility & Persona Adaptations**
+High-contrast ink-on-paper palette ensures WCAG AAA compliance. Typography will use a large-scale serif for readability. Focus states will be clearly defined with a 2px solid ochre outline to assist keyboard navigation.
+
+**3. CSS Tokens & Component Classes**
+*   `--bg: #FAF7F2; --ink: #18181B; --ochre: #B45309; --border: #E7E5E4;`
+*   `.hero-container`: Flexbox layout, 100vh height.
+*   `.btn-primary`: Solid ink background, white text, 0px border-radius.
+*   `.hairline-border`: 1px solid var(--border).
+
+**4. Typography & Color Restraint**
+Typeface: A high-contrast serif (e.g., *Playfair Display* or *EB Garamond*) for the headline; a clean, monospaced sans-serif for metadata. Color usage is strictly limited: ink for text, ochre for the CTA and active states only. No gradients or shadows.
+
+***
+
+```html
+<section style="background-color: #FAF7F2; color: #18181B; padding: 4rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; font-family: serif;">
+  
+  <header style="display: flex; justify-content: space-between; border-bottom: 1px solid #E7E5E4; padding-bottom: 1rem;">
+    <div style="font-family: monospace; font-size: 0.8rem;">ARCHITECTURAL PRINT SYMPOSIUM</div>
+    <div style="font-family: monospace; font-size: 0.8rem;">VOL. 04</div>
+  </header>
+
+  <main style="display: flex; align-items: flex-end; gap: 4rem;">
+    <h1 id="exhibition-headline" style="font-size: 6rem; line-height: 0.9; margin: 0; max-width: 700px;">
+      The Architecture of the Printed Page
+    </h1>
+    
+    <div style="margin-bottom: 1rem;">
+      <p style="margin-bottom: 2rem; max-width: 250px;">Exploring the intersection of structural form and ink-on-paper materiality.</p>
+      <button id="reserve-pass-btn" style="background: #18181B; color: #FAF7F2; padding: 1rem 2rem; border: none; cursor: pointer; font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.05em;">
+        Reserve Pass
+      </button>
+    </div>
+  </main>
+
+  <footer id="sponsor-footnote" style="font-size: 0.75rem; color: #B45309; border-top: 1px solid #E7E5E4; padding-top: 1rem;">
+    Archival support provided by The Print Foundation, 2024.
+  </footer>
+
+</section>
+```

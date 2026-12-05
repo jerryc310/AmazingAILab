@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Recovery | Checkout</title>
+    <style>
+        :root { --error: #d32f2f; --primary: #1976d2; --bg: #f4f7f6; }
+        body { font-family: system-ui, sans-serif; line-height: 1.5; background: var(--bg); color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        #payment-error-alert { background: #ffebee; border: 1px solid var(--error); color: var(--error); padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-weight: 600; }
+        .order-summary { border-top: 2px solid #eee; margin: 2rem 0; padding-top: 1rem; }
+        #order-total { font-size: 1.5rem; font-weight: 700; }
+        #retry-payment-btn { width: 100%; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+        #retry-payment-btn:hover { background: #1565c0; }
+        #promo-upsell { background: #e3f2fd; padding: 1rem; border-radius: 4px; margin: 2rem 0; font-size: 0.9rem; }
+        #newsletter-popup { border-top: 1px solid #ddd; padding-top: 1rem; font-size: 0.85rem; color: #666; }
+        input[type="text"] { width: 100%; padding: 0.5rem; margin: 0.5rem 0; box-sizing: border-box; }
+        h1 { font-size: 1.25rem; margin-top: 0; }
+        .recovery-steps { margin: 1rem 0; }
+        .recovery-steps li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="payment-error-alert" role="alert">
+        Payment Declined: Security code (CVV) expired or incorrect.
+    </div>
+
+    <h1>Update Payment Details</h1>
+    <p>Your order is on hold. Please verify your card details to complete the transaction.</p>
+
+    <div class="recovery-steps">
+        <strong>How to fix:</strong>
+        <ol>
+            <li>Check the back of your card for the 3-digit security code.</li>
+            <li>Ensure your card has not expired.</li>
+            <li>Re-enter the code below.</li>
+        </ol>
+    </div>
+
+    <label for="cvv-input">Security Code (CVV)</label>
+    <input type="text" id="cvv-input" placeholder="***" maxlength="4" aria-label="Enter your security code">
+
+    <div class="order-summary">
+        <span>Total to pay:</span>
+        <div id="order-total">$149.99</div>
+    </div>
+
+    <button id="retry-payment-btn">Retry Payment</button>
+
+    <div id="promo-upsell">
+        <strong>Refer a friend!</strong> Get $10 off your next order when you share your unique link.
+    </div>
+
+    <footer id="newsletter-popup">
+        <p>Want updates on future orders? Subscribe to our newsletter.</p>
+        <input type="email" placeholder="email@example.com" aria-label="Newsletter email">
+    </footer>
+</div>
+
+</body>
+</html>

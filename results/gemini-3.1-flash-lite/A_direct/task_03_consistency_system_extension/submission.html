@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification Preferences</title>
+<style>
+:root {
+    --ds-bg: #F8FAFC;
+    --ds-surface: #FFFFFF;
+    --ds-ink: #0F172A;
+    --ds-accent: #1D4ED8;
+    --ds-radius: 8px;
+}
+body { font-family: system-ui, sans-serif; background: var(--ds-bg); color: var(--ds-ink); margin: 0; padding: 2rem; }
+.container { max-width: 600px; margin: 0 auto; }
+.ds-card { background: var(--ds-surface); padding: 1.5rem; border-radius: var(--ds-radius); border: 1px solid #E2E8F0; margin-bottom: 1.5rem; }
+h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #F1F5F9; }
+.setting-row:last-child { border: none; }
+.ds-btn-primary { background: var(--ds-accent); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: var(--ds-radius); cursor: pointer; font-weight: 600; }
+.ds-btn-primary:hover { opacity: 0.9; }
+.toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #CBD5E1; transition: .4s; border-radius: 24px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--ds-accent); }
+input:checked + .slider:before { transform: translateX(20px); }
+#legacy-footer { font-size: 0.875rem; color: #64748B; text-align: center; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Notification Preferences</h1>
+    
+    <div class="ds-card">
+        <div class="setting-row">
+            <div>
+                <strong>Security & Billing Alerts</strong>
+                <div style="font-size: 0.875rem; color: #64748B;">Receive critical updates about your account.</div>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="critical-alerts-toggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="setting-row">
+            <div>
+                <strong>Marketing Emails</strong>
+                <div style="font-size: 0.875rem; color: #64748B;">Occasional product news and updates.</div>
+            </div>
+            <label class="toggle">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+        <button id="save-preferences-btn" class="ds-btn-primary">Save Preferences</button>
+    </div>
+
+    <footer id="legacy-footer">
+        Managed by Workspace Settings v2.4.0
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+The plan is solid but lacks critical UX safeguards for a high-stress "declined payment" state.
+
+**Weak Spots:**
+*   **Lack of Focus:** Including `promo-upsell` and `newsletter-popup` on a recovery screen risks user abandonment. Even if visually de-emphasized, they distract from the primary goal.
+*   **Input Validation:** The plan lacks specific guidance for the CVV input (e.g., input masking or length constraints), which is crucial for preventing further errors.
+*   **Accessibility Gap:** The `role="alert"` is good, but the form needs `aria-describedby` to link the error message to the input field for screen reader users.
+
+**Proposed Improvements:**
+*   **Remove Distractions:** Hide `promo-upsell` and `newsletter-popup` entirely during the recovery flow. If business requirements mandate them, move them to a "Thank You" page.
+*   **Enhance Input:** Add `inputmode="numeric"` and `pattern="[0-9]*"` to the CVV field to trigger the correct mobile keypad.
+*   **Semantic Linking:** Use `aria-describedby` on the CVV input to reference the error message ID.

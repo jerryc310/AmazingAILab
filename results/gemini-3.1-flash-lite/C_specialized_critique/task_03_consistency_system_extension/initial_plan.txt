@@ -1,0 +1,47 @@
+### Design Plan: Notification Preferences
+
+**1. Layout & Visual Hierarchy**
+The screen uses a single-column layout centered on a max-width container. A `ds-card` houses the primary settings list. Hierarchy is established via grouping: "Critical Alerts" (top, high priority) followed by "General Notifications" (secondary). The save action is anchored at the bottom right of the card.
+
+**2. Accessibility & Persona Adaptations**
+Toggles will use `<input type="checkbox" role="switch">` for screen reader clarity. High contrast ratios (ink on surface) ensure readability for users with visual impairments. Focus states will be clearly defined using the `ds-accent` color for keyboard navigation.
+
+**3. CSS Tokens & Component Classes**
+*   **Root:** `--ds-bg`, `--ds-surface`, `--ds-ink`, `--ds-accent`, `--ds-radius`.
+*   **Components:** `.ds-card` (padding: 24px, shadow: subtle), `.ds-btn-primary` (background: `--ds-accent`, color: white).
+
+**4. Typography & Color Restraint**
+Typography uses a clean sans-serif stack. Color palette is strictly monochromatic (slate/blue) to reduce cognitive load. No decorative colors; focus remains on functional state changes.
+
+***
+
+```html
+<style>
+  :root {
+    --ds-bg: #F8FAFC;
+    --ds-surface: #FFFFFF;
+    --ds-ink: #0F172A;
+    --ds-accent: #1D4ED8;
+    --ds-radius: 8px;
+  }
+  body { background: var(--ds-bg); color: var(--ds-ink); font-family: sans-serif; padding: 2rem; }
+  .ds-card { background: var(--ds-surface); border-radius: var(--ds-radius); padding: 2rem; max-width: 600px; margin: 0 auto; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .ds-btn-primary { background: var(--ds-accent); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: var(--ds-radius); cursor: pointer; }
+  .setting-row { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+</style>
+
+<div class="ds-card">
+  <h2>Notification Preferences</h2>
+  
+  <div class="setting-row">
+    <label for="critical-alerts-toggle">Security & Billing Alerts</label>
+    <input type="checkbox" id="critical-alerts-toggle" role="switch" checked>
+  </div>
+
+  <button id="save-preferences-btn" class="ds-btn-primary">Save Preferences</button>
+  
+  <footer id="legacy-footer" style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.7;">
+    Legacy settings managed by system admin.
+  </footer>
+</div>
+```

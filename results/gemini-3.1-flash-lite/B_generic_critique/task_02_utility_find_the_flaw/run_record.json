@@ -1,0 +1,18 @@
+{
+  "task_id": "task_02_utility_find_the_flaw",
+  "pillar": "Utility",
+  "score": 83.44,
+  "pillar_scores": {
+    "Utility": 70.33,
+    "Consistency": 100.0,
+    "Craft": 80.0
+  },
+  "critical_failures": [],
+  "efficiency": {
+    "prompt_tokens": 2018,
+    "completion_tokens": 1814,
+    "wall_clock_sec": 9.03,
+    "critique_issues_logged": 0,
+    "total_tokens": 3832
+  }
+}

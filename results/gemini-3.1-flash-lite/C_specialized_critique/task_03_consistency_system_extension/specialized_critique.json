@@ -1,0 +1,42 @@
+[
+  {
+    "issue_id": "UX-001",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "input[type='checkbox'][role='switch']",
+    "severity": "High",
+    "rationale": "The proposed implementation uses a standard checkbox input for a switch role. Without custom styling or a visual representation of the 'on/off' state (like a track and thumb), users will perceive this as a standard checkbox, leading to confusion regarding the interaction model.",
+    "recommended_change": "Implement a custom CSS-styled switch component that visually differentiates from a standard checkbox while maintaining the semantic role='switch' attribute for screen readers."
+  },
+  {
+    "issue_id": "DS-001",
+    "critic": "Design Systems Lead",
+    "target_element": "button#save-preferences-btn",
+    "severity": "Medium",
+    "rationale": "The button padding (0.5rem 1rem) is hardcoded and likely inconsistent with the existing design system's button component scale. It risks breaking visual rhythm if other buttons in the system use different spacing tokens.",
+    "recommended_change": "Replace hardcoded padding with a standardized spacing token (e.g., --ds-spacing-md) or ensure the .ds-btn-primary class inherits from a global button component definition rather than local overrides."
+  },
+  {
+    "issue_id": "AD-001",
+    "critic": "Art Director",
+    "target_element": "footer#legacy-footer",
+    "severity": "Low",
+    "rationale": "The opacity: 0.7 on the footer text creates a 'grayed out' look that conflicts with the high-contrast, clean aesthetic established by the --ds-ink variable. It risks failing WCAG contrast requirements for secondary text.",
+    "recommended_change": "Use a lighter shade of the --ds-ink variable (e.g., #475569) instead of opacity to maintain text clarity and brand color consistency."
+  },
+  {
+    "issue_id": "UX-002",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "button#save-preferences-btn",
+    "severity": "Medium",
+    "rationale": "The save button is placed inside the .ds-card container but lacks a clear visual separation or 'sticky' behavior if the settings list grows long. Users may miss the save action if it scrolls out of view.",
+    "recommended_change": "Ensure the container has a defined height or move the save action to a persistent footer area if the settings list is expected to expand beyond the viewport height."
+  },
+  {
+    "issue_id": "DS-002",
+    "critic": "Design Systems Lead",
+    "target_element": ":root",
+    "severity": "Low",
+    "rationale": "The design system lacks a defined focus-ring token. Relying on browser defaults for focus states on the switch and button will result in inconsistent visual branding across different browsers.",
+    "recommended_change": "Add a --ds-focus-ring variable (e.g., 0 0 0 3px rgba(29, 78, 216, 0.5)) and apply it to the :focus-visible states of all interactive elements."
+  }
+]

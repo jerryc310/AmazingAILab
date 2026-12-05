@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symposium | Architectural Print</title>
+    <style>
+        :root { --bg: #FAF7F2; --ink: #18181B; --accent: #B45309; --border: #E7E5E4; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Georgia', serif; line-height: 1.4; }
+        header { padding: 2rem 5%; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        main { padding: 8rem 5% 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        #exhibition-headline { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; margin: 0; font-weight: 400; letter-spacing: -0.02em; }
+        .content-block { max-width: 450px; }
+        .meta-info { color: var(--accent); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.15em; margin-bottom: 2rem; display: block; }
+        p { font-size: 1.25rem; color: #444; margin-bottom: 2rem; }
+        #reserve-pass-btn { background: var(--ink); color: var(--bg); padding: 1rem 2rem; border: none; cursor: pointer; font-family: inherit; font-size: 1rem; transition: background 0.2s; }
+        #reserve-pass-btn:hover { background: var(--accent); }
+        .visual-anchor { border: 1px solid var(--border); height: 500px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .visual-anchor::after { content: "ARCHIVE_04"; position: absolute; bottom: 1rem; right: 1rem; font-size: 0.7rem; color: var(--border); }
+        #sponsor-footnote { font-size: 0.75rem; color: #888; margin-top: 8rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+        @media (max-width: 768px) { main { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: 700;">PRINT.SYMP</div>
+    <div style="font-size: 0.8rem;">OCT 12–14, 2024</div>
+</header>
+
+<main>
+    <section>
+        <span class="meta-info">Annual Architectural Print Symposium</span>
+        <h1 id="exhibition-headline">The Weight of Paper</h1>
+        <p>An exploration of structural integrity in print media, examining the intersection of brutalist typography and tactile paper stocks.</p>
+        <button id="reserve-pass-btn">Reserve Symposium Pass</button>
+    </section>
+
+    <section>
+        <div class="visual-anchor">
+            <div style="width: 60%; height: 60%; border: 1px solid var(--accent);"></div>
+        </div>
+    </section>
+</main>
+
+<footer style="padding: 0 5% 2rem;">
+    <div id="sponsor-footnote">
+        Supported by The Foundation for Archival Studies &copy; 2024. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "issue_id": "UX-001",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "payment-error-alert",
+    "severity": "High",
+    "rationale": "Using an H2 inside an alert banner can disrupt the document outline for screen reader users, who expect the main heading of the page to be the primary context. Furthermore, the error message lacks a direct link or focus-management strategy to move the user to the input field.",
+    "recommended_change": "Change the H2 to a span or div with appropriate ARIA labeling (e.g., aria-level='2' if necessary, but avoid semantic heading tags inside alerts). Add a 'Fix Now' anchor link within the alert that programmatically focuses the CVV input field."
+  },
+  {
+    "issue_id": "UX-002",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "newsletter-popup",
+    "severity": "Medium",
+    "rationale": "Placing a newsletter signup in a checkout recovery flow is a significant distractor. Users in a 'payment declined' state are experiencing high cognitive load and anxiety; offering unrelated marketing content increases the risk of abandonment.",
+    "recommended_change": "Remove the newsletter signup entirely from the payment recovery screen. If business requirements mandate it, move it to the 'Order Success' page where the user's anxiety has subsided."
+  },
+  {
+    "issue_id": "DS-001",
+    "critic": "Design Systems Lead",
+    "target_element": "cvv",
+    "severity": "Medium",
+    "rationale": "The input field lacks specific attributes for mobile optimization and autofill. Relying on a generic 'text' type for a numeric security code forces mobile users to switch keyboards manually.",
+    "recommended_change": "Update input to type='number' or type='text' with inputmode='numeric' and pattern='[0-9]*'. Add autocomplete='cc-csc' to ensure browser-native autofill support."
+  },
+  {
+    "issue_id": "DS-002",
+    "critic": "Design Systems Lead",
+    "target_element": "retry-payment-btn",
+    "severity": "Low",
+    "rationale": "The plan mentions a 'full-width' button but does not define the responsive behavior or touch target size. On mobile, full-width buttons can be difficult to reach with thumbs if the layout is not constrained.",
+    "recommended_change": "Define a max-width for the button on desktop (e.g., 320px) while maintaining full-width on mobile. Ensure the height meets WCAG touch target minimums (44px+)."
+  },
+  {
+    "issue_id": "AD-001",
+    "critic": "Art Director",
+    "target_element": "payment-error-alert",
+    "severity": "Medium",
+    "rationale": "The plan specifies 'Red for errors' without considering color blindness or the psychological impact of aggressive red in a recovery flow. A harsh red banner can feel punitive rather than helpful.",
+    "recommended_change": "Use a softer, semantic error palette (e.g., a desaturated red background with a dark red border/text) to maintain accessibility contrast ratios (4.5:1) while reducing the 'alarmist' visual tone."
+  },
+  {
+    "issue_id": "AD-002",
+    "critic": "Art Director",
+    "target_element": "promo-upsell",
+    "severity": "Low",
+    "rationale": "The visual hierarchy is currently flat. The promo box, while subordinate, lacks a clear visual separation from the primary recovery action, potentially confusing the user about which action is required to complete the purchase.",
+    "recommended_change": "Apply a subtle background fill (e.g., gray-50) and a dashed or thin border to the promo-upsell container to create a distinct 'secondary' visual plane, ensuring it does not compete with the primary payment form."
+  }
+]

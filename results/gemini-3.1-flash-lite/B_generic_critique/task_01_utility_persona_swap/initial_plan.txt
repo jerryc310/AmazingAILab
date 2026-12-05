@@ -1,0 +1,64 @@
+### Design Plan
+
+**1. Layout & Visual Hierarchy**
+Focus on a single-column, vertical flow. The primary action (Pay Bill) and primary information (Balance) occupy the top 60% of the viewport. Secondary elements (scam notice, upsells) are relegated to the bottom, visually de-emphasized to prevent cognitive overload.
+
+**2. Accessibility & Persona Adaptations**
+*   **Typography:** Minimum 18px base size, 1.5 line height, high-contrast sans-serif (Inter or Atkinson Hyperlegible).
+*   **Interaction:** Large touch targets (min 48px height).
+*   **Clarity:** Plain language, no financial jargon. High-contrast borders for all interactive elements.
+
+**3. CSS Tokens & Component Classes**
+*   `--color-bg: #f8f9fa; --color-text: #1a1a1a; --color-primary: #0056b3;`
+*   `.card`: Generous padding (24px), subtle shadow, rounded corners (12px).
+*   `.btn-primary`: Full-width, high-contrast background.
+*   `.de-emphasized`: Lower opacity (0.6) for non-essential items.
+
+**4. Typography & Color Restraint**
+*   **Palette:** Monochrome base (black/white/gray) with a single blue accent for actions.
+*   **Hierarchy:** H1 for Balance, H2 for Actions. Avoid red/green color-coding for financial status; use icons/text labels instead.
+
+***
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+  body { font-family: sans-serif; line-height: 1.6; color: #1a1a1a; background: #f8f9fa; padding: 20px; max-width: 600px; margin: 0 auto; }
+  .card { background: white; padding: 24px; border-radius: 12px; border: 2px solid #ddd; margin-bottom: 24px; }
+  h1, h2 { margin-top: 0; }
+  #account-balance { font-size: 2.5rem; font-weight: bold; color: #0056b3; }
+  #pay-bill-cta { display: block; width: 100%; padding: 20px; font-size: 1.25rem; background: #0056b3; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  #scam-safety-notice { background: #fff3cd; padding: 16px; border-left: 4px solid #ffc107; font-weight: 500; }
+  #credit-card-upsell, #market-ticker { opacity: 0.6; font-size: 0.9rem; margin-top: 40px; border-top: 1px solid #ccc; padding-top: 20px; }
+</style>
+</head>
+<body>
+
+  <section class="card">
+    <h2>Checking Account</h2>
+    <div id="account-balance">$4,250.00</div>
+    <p>Last deposit: $2,100.00 (Yesterday)</p>
+  </section>
+
+  <section class="card">
+    <h2>Pay a Bill</h2>
+    <button id="pay-bill-cta">Pay Utility Bill</button>
+  </section>
+
+  <div id="scam-safety-notice">
+    <strong>Safety Reminder:</strong> We will never call you to ask for your password or transfer money.
+  </div>
+
+  <div id="credit-card-upsell">
+    <p>Optional: View our credit card options.</p>
+  </div>
+
+  <div id="market-ticker">
+    <p>Market Summary: Stocks are stable today.</p>
+  </div>
+
+</body>
+</html>
+```

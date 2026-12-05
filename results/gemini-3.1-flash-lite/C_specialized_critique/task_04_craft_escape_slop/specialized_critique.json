@@ -1,0 +1,42 @@
+[
+  {
+    "issue_id": "UX-001",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "#reserve-pass-btn",
+    "severity": "High",
+    "rationale": "The button uses a dark ink background (#18181B) with white text (#FAF7F2). While the contrast is sufficient, the lack of a distinct hover/active state or visual affordance (like a border or shadow) makes it indistinguishable from static text blocks in a high-density editorial layout.",
+    "recommended_change": "Implement a clear hover state that shifts the background to the ochre accent (#B45309) or adds a 2px solid ochre border to signal interactivity."
+  },
+  {
+    "issue_id": "DS-001",
+    "critic": "Design Systems Lead",
+    "target_element": "Inline styles in HTML",
+    "severity": "Medium",
+    "rationale": "The plan relies heavily on inline styles, which violates the principle of separation of concerns and makes the design system unmaintainable. Specifically, the font-family and padding values are hardcoded rather than using CSS variables or utility classes.",
+    "recommended_change": "Refactor inline styles into a dedicated stylesheet using CSS variables (e.g., --font-serif, --spacing-md) to ensure consistency across the symposium site."
+  },
+  {
+    "issue_id": "AD-001",
+    "critic": "Art Director",
+    "target_element": "#exhibition-headline",
+    "severity": "Medium",
+    "rationale": "A 6rem headline with a 0.9 line-height is visually striking but risks 'text collision' on smaller viewports or with specific serif typefaces that have tall ascenders/descenders. The current layout lacks a responsive fluid typography strategy.",
+    "recommended_change": "Implement fluid typography using clamp() (e.g., clamp(3rem, 8vw, 6rem)) to ensure the headline maintains its editorial impact without breaking the layout on mobile devices."
+  },
+  {
+    "issue_id": "UX-002",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "#sponsor-footnote",
+    "severity": "Low",
+    "rationale": "The footnote uses the ochre accent color (#B45309) for body text. While aesthetically pleasing, this color has a lower contrast ratio against the #FAF7F2 background compared to the primary ink, potentially failing WCAG AA standards for small text.",
+    "recommended_change": "Use the primary ink (#18181B) for the footnote text to ensure readability, reserving the ochre accent for decorative elements or specific call-to-action highlights."
+  },
+  {
+    "issue_id": "DS-002",
+    "critic": "Design Systems Lead",
+    "target_element": "Global layout",
+    "severity": "Low",
+    "rationale": "The layout uses hardcoded padding (4rem) and gaps (4rem). This creates a rigid structure that does not scale well with the 'generous negative space' design goal, as it will feel cramped on ultra-wide screens and too loose on tablets.",
+    "recommended_change": "Define a spacing scale (e.g., --space-400, --space-600) and apply it consistently to containers and gaps to allow for responsive scaling."
+  }
+]

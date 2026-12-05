@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Permanence</title>
+    <style>
+        :root { --bg: #FAF7F2; --ink: #18181B; --ochre: #B45309; --border: #E7E5E4; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--ink); font-family: 'Times New Roman', serif; line-height: 1.4; padding: 4rem; }
+        
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+        
+        #exhibition-headline { 
+            grid-column: 1 / 9; 
+            font-size: clamp(3rem, 8vw, 7rem); 
+            line-height: 0.95; 
+            letter-spacing: -0.03em; 
+            font-weight: 400;
+            margin-bottom: 6rem;
+        }
+
+        .meta-sidebar { grid-column: 10 / 13; border-left: 1px solid var(--border); padding-left: 2rem; font-family: monospace; font-size: 0.85rem; text-transform: uppercase; }
+        .meta-item { margin-bottom: 2rem; }
+
+        #reserve-pass-btn { 
+            grid-column: 1 / 5;
+            background: transparent; 
+            border: 1px solid var(--ochre); 
+            color: var(--ochre); 
+            padding: 1.5rem 2rem; 
+            font-family: inherit; 
+            font-size: 1rem; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #reserve-pass-btn:hover { background: var(--ochre); color: var(--bg); }
+
+        #sponsor-footnote { 
+            grid-column: 1 / 13; 
+            margin-top: 10rem; 
+            border-top: 1px solid var(--ochre); 
+            padding-top: 1rem; 
+            font-size: 0.7rem; 
+            color: var(--ochre); 
+            text-transform: uppercase; 
+            letter-spacing: 0.2em; 
+        }
+    </style>
+</head>
+<body>
+    <main class="grid">
+        <h1 id="exhibition-headline">
+            The Architecture of<br>
+            <span style="font-style: italic;">Permanence:</span><br>
+            Print Symposium
+        </h1>
+
+        <aside class="meta-sidebar">
+            <div class="meta-item">
+                <strong>Date</strong><br>
+                Oct 14–16, 2024
+            </div>
+            <div class="meta-item">
+                <strong>Location</strong><br>
+                The Archive Hall<br>
+                London, UK
+            </div>
+        </aside>
+
+        <button id="reserve-pass-btn">
+            Reserve Pass <span>&rarr;</span>
+        </button>
+
+        <footer id="sponsor-footnote">
+            Archival support provided by The Print Institute &copy; 2024
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+### Design Plan: Architectural Symposium Hero
+
+**1. Layout & Visual Hierarchy**
+We will employ a brutalist-editorial grid. The hero section uses a 12-column layout where the headline spans columns 1–8, anchored to the top-left. The primary CTA sits below the headline, offset to the right (columns 6–8) to create tension. A vertical hairline border separates the main content from a right-aligned sidebar containing event metadata (date/location).
+
+**2. Accessibility & Persona Adaptations**
+Targeting architects/academics, we prioritize high-contrast typography. The headline will use a large, serif typeface (e.g., *Playfair Display* or *Fraunces*) for readability. Focus states on the button will use a thick, solid outline rather than glow effects to maintain the "print" aesthetic.
+
+**3. CSS Tokens & Component Classes**
+*   `--bg: #FAF7F2; --ink: #18181B; --ochre: #B45309; --border: #E7E5E4;`
+*   `.hero-container`: Flex-based, asymmetric padding.
+*   `.btn-primary`: Solid ochre fill, white text, zero border-radius.
+
+**4. Typography & Color Restraint**
+Strictly monochromatic ink on warm paper. No shadows. The ochre accent is reserved exclusively for the CTA and a single horizontal rule above the footnote.
+
+***
+
+```html
+<section style="background-color: #FAF7F2; color: #18181B; padding: 8rem 4rem; font-family: serif; border-bottom: 1px solid #E7E5E4;">
+  <div style="max-width: 900px;">
+    <h1 id="exhibition-headline" style="font-size: 5rem; line-height: 1.1; margin-bottom: 2rem; letter-spacing: -0.02em;">
+      The Architecture of<br>Permanence: Print Symposium
+    </h1>
+    
+    <div style="display: flex; align-items: center; gap: 2rem; margin-top: 4rem;">
+      <button id="reserve-pass-btn" style="background: #B45309; color: #FAF7F2; padding: 1.25rem 2.5rem; border: none; font-size: 1rem; cursor: pointer;">
+        Reserve Symposium Pass
+      </button>
+      <p style="font-size: 0.9rem; max-width: 300px; border-left: 1px solid #E7E5E4; padding-left: 1.5rem;">
+        October 14–16, 2024<br>The Archive Hall, London
+      </p>
+    </div>
+  </div>
+
+  <footer id="sponsor-footnote" style="margin-top: 8rem; border-top: 1px solid #B45309; padding-top: 1rem; font-size: 0.75rem; color: #B45309; text-transform: uppercase; letter-spacing: 0.1em;">
+    Archival support provided by The Print Institute
+  </footer>
+</section>
+```

@@ -1,0 +1,11 @@
+Your plan is strong on accessibility fundamentals, but it misses the mark on the user’s primary goal: *verifying* their deposit.
+
+**Weak Spots:**
+*   **Cognitive Overload:** Including the `credit-card-upsell` and `market-ticker`—even if de-emphasized—violates the "avoid feeling overwhelmed" requirement. These are distractions for a user with low vision.
+*   **Visual Hierarchy:** The "Last Deposit" info is buried in a paragraph. It needs equal prominence to the balance to satisfy the user's primary verification task.
+*   **Accessibility:** The `scam-safety-notice` uses yellow/gold, which often fails contrast ratios for low-vision users.
+
+**Proposed Improvements:**
+*   **Remove Distractions:** Delete the `market-ticker` and `credit-card-upsell` entirely. They add noise, not value.
+*   **Promote Verification:** Elevate "Last Deposit" to a primary data point alongside the balance.
+*   **High-Contrast Alerts:** Change the `scam-safety-notice` background to a high-contrast neutral (e.g., light gray) with a bold, dark border to ensure readability.
