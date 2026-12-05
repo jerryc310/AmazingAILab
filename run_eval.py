@@ -15,12 +15,12 @@ GENERATOR_SYSTEM = (
 PLANNER_SYSTEM = (
     "You are a senior product designer. Before writing HTML, produce a concise, structured "
     "design plan covering: (1) layout & visual hierarchy, (2) accessibility & persona adaptations, "
-    "(3) CSS tokens & component classes, and (4) typography & color restraint. Keep under 250 words."
+    "(3) CSS tokens & component classes, and (4) typography & color restraint. Keep under 200 words."
 )
 
 GENERIC_CRITIC_SYSTEM = (
     "You are a design reviewer. Inspect the proposed design plan against the task brief, "
-    "identify weak spots, and propose concrete improvements in bullet points. Keep under 220 words."
+    "identify weak spots, and propose concrete improvements in bullet points. Keep under 180 words."
 )
 
 SPECIALIZED_CRITIC_SYSTEM = (
@@ -34,51 +34,40 @@ SPECIALIZED_CRITIC_SYSTEM = (
 
 
 def get_client_and_models() -> tuple[OpenAI, list[dict]]:
-    if os.environ.get("AI_GATEWAY_API_KEY"):
-        client = OpenAI(
-            api_key=os.environ["AI_GATEWAY_API_KEY"],
-            base_url="https://ai-gateway.vercel.sh/v1",
-            timeout=45.0,
-        )
-        models = [
-            {"name": "claude-sonnet", "model_id": "anthropic/claude-3-5-sonnet-20241022"},
-            {"name": "gpt-4o", "model_id": "openai/gpt-4o"},
-            {"name": "gemini-3.8-flash", "model_id": "google/gemini-3.8-flash"},
-        ]
-        return client, models
-
     if os.environ.get("GEMINI_API_KEY"):
         client = OpenAI(
             api_key=os.environ["GEMINI_API_KEY"],
             base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-            timeout=45.0,
+            timeout=60.0,
+            max_retries=1,
         )
         models = [
             {"name": "gemini-3.8-flash", "model_id": "gemini-3.8-flash"},
-            {"name": "gemini-3.6-flash", "model_id": "gemini-3.6-flash"},
-            {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
+            {"name": "gemini-3.5-flash", "model_id": "gemini-3.5-flash"},
+            {"name": "gemma-4-31b", "model_id": "gemma-4-31b-it"},
         ]
         return client, models
 
     if os.environ.get("OPENAI_API_KEY"):
-        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=45.0)
+        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=60.0, max_retries=1)
         models = [
             {"name": "gpt-4o", "model_id": "gpt-4o"},
             {"name": "gpt-4o-mini", "model_id": "gpt-4o-mini"},
         ]
         return client, models
 
-    raise EnvironmentError("Set GEMINI_API_KEY, OPENAI_API_KEY, or AI_GATEWAY_API_KEY first.")
+    raise EnvironmentError("Set GEMINI_API_KEY or OPENAI_API_KEY first.")
 
 
 def extract_html(raw_text: str) -> str:
-    match = re.search(r"```(?:html)?\s*(<!DOCTYPE html>.*|<html.*?)```", raw_text, re.DOTALL | re.IGNORECASE)
+    match = re.search(r"```(?:html)?\s*(<!DOCTYPE html.*|<html.*?)```", raw_text, re.DOTALL | re.IGNORECASE)
     if match:
         return match.group(1).strip()
     return raw_text.strip()
 
 
-def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, stats: dict) -> str:
+def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, stats: dict, label: str) -> str:
+    print(f"    -> {label} ({model_id})...", end=" ", flush=True)
     t0 = time.perf_counter()
     resp = client.chat.completions.create(
         model=model_id,
@@ -88,10 +77,12 @@ def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, s
             {"role": "user", "content": user_prompt},
         ],
     )
-    stats["wall_clock_sec"] += time.perf_counter() - t0
+    elapsed = time.perf_counter() - t0
+    stats["wall_clock_sec"] += elapsed
     if getattr(resp, "usage", None):
         stats["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0) or 0
         stats["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0) or 0
+    print(f"done ({elapsed:.1f}s)", flush=True)
     return resp.choices[0].message.content or ""
 
 
@@ -101,10 +92,10 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
     brief = task["prompt"]
 
     if condition == "A_direct":
-        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, brief, stats)
+        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, brief, stats, "Generating HTML")
 
     elif condition == "B_generic_critique":
-        initial_plan = _chat(client, model_id, PLANNER_SYSTEM, f"Task Brief:\n{brief}", stats)
+        initial_plan = _chat(client, model_id, PLANNER_SYSTEM, f"Task Brief:\n{brief}", stats, "Planning")
         (out_dir / "initial_plan.txt").write_text(initial_plan, encoding="utf-8")
 
         critique = _chat(
@@ -113,6 +104,7 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
             GENERIC_CRITIC_SYSTEM,
             f"Task Brief:\n{brief}\n\nProposed Plan:\n{initial_plan}",
             stats,
+            "Generic critique",
         )
         (out_dir / "generic_critique.txt").write_text(critique, encoding="utf-8")
 
@@ -120,10 +112,10 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
             f"Task Brief:\n{brief}\n\nInitial Plan:\n{initial_plan}\n\n"
             f"Review Feedback to Incorporate:\n{critique}\n\nGenerate the final HTML now."
         )
-        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, gen_prompt, stats)
+        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, gen_prompt, stats, "Generating revised HTML")
 
     elif condition == "C_specialized_critique":
-        initial_plan = _chat(client, model_id, PLANNER_SYSTEM, f"Task Brief:\n{brief}", stats)
+        initial_plan = _chat(client, model_id, PLANNER_SYSTEM, f"Task Brief:\n{brief}", stats, "Planning")
         (out_dir / "initial_plan.txt").write_text(initial_plan, encoding="utf-8")
 
         critique_json = _chat(
@@ -132,6 +124,7 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
             SPECIALIZED_CRITIC_SYSTEM,
             f"Task Brief:\n{brief}\n\nProposed Plan:\n{initial_plan}",
             stats,
+            "Specialized critique panel",
         )
         (out_dir / "specialized_critique.json").write_text(critique_json, encoding="utf-8")
         try:
@@ -147,7 +140,7 @@ def run_condition(client: OpenAI, model_id: str, task: dict, condition: str, out
             f"Specialized Critique Panel Issues (resolve all valid blockers & high-severity items):\n{critique_json}\n\n"
             "Generate the final HTML now."
         )
-        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, gen_prompt, stats)
+        raw_html = _chat(client, model_id, GENERATOR_SYSTEM, gen_prompt, stats, "Generating revised HTML")
 
     else:
         raise ValueError(f"Unknown condition: {condition}")
@@ -176,20 +169,23 @@ def main():
     for m in models:
         model_name = m["name"]
         summary[model_name] = {}
-        print(f"\n================ Evaluating {model_name} ({m['model_id']}) ================")
+        print(f"\n================ Evaluating {model_name} ({m['model_id']}) ================", flush=True)
 
         for cond in conditions:
             cond_records = []
-            print(f"\n--- Condition: {cond} ---")
+            print(f"\n--- Condition: {cond} ---", flush=True)
 
             for tf in task_files:
                 task = json.loads(tf.read_text(encoding="utf-8"))
                 tid = task["task_id"]
                 run_dir = results_root / model_name / cond / tid
+                print(f"  [{tid}]", flush=True)
 
                 try:
                     artifact = run_condition(client, m["model_id"], task, cond, run_dir)
+                    print("    -> Rendering & grading...", end=" ", flush=True)
                     grade = grade_submission(str(tf), artifact["html_path"], out_dir=str(run_dir))
+                    print("done", flush=True)
                     time.sleep(2)
                     record = {
                         "task_id": tid,
@@ -200,34 +196,30 @@ def main():
                         "efficiency": artifact["efficiency"],
                     }
                 except Exception as e:
+                    print(f"\n    !! ERROR: {e}", flush=True)
                     record = {"task_id": tid, "score": 0.0, "error": str(e)}
 
                 p_scores = record.get("pillar_scores", {})
                 print(
-                    f"  [{tid}] Overall: {record['score']} | "
-                    f"U:{p_scores.get('Utility', 0)} C:{p_scores.get('Consistency', 0)} Cr:{p_scores.get('Craft', 0)}"
+                    f"    => Overall: {record['score']} | "
+                    f"U:{p_scores.get('Utility', 0)} C:{p_scores.get('Consistency', 0)} Cr:{p_scores.get('Craft', 0)}",
+                    flush=True,
                 )
                 cond_records.append(record)
 
             n = max(1, len(cond_records))
-            avg_overall = round(sum(r.get("score", 0.0) for r in cond_records) / n, 2)
-            avg_utility = round(sum(r.get("pillar_scores", {}).get("Utility", 0.0) for r in cond_records) / n, 2)
-            avg_consistency = round(sum(r.get("pillar_scores", {}).get("Consistency", 0.0) for r in cond_records) / n, 2)
-            avg_craft = round(sum(r.get("pillar_scores", {}).get("Craft", 0.0) for r in cond_records) / n, 2)
-            total_tokens = sum(r.get("efficiency", {}).get("total_tokens", 0) for r in cond_records)
-
             summary[model_name][cond] = {
-                "overall": avg_overall,
-                "Utility": avg_utility,
-                "Consistency": avg_consistency,
-                "Craft": avg_craft,
-                "total_tokens": total_tokens,
+                "overall": round(sum(r.get("score", 0.0) for r in cond_records) / n, 2),
+                "Utility": round(sum(r.get("pillar_scores", {}).get("Utility", 0.0) for r in cond_records) / n, 2),
+                "Consistency": round(sum(r.get("pillar_scores", {}).get("Consistency", 0.0) for r in cond_records) / n, 2),
+                "Craft": round(sum(r.get("pillar_scores", {}).get("Craft", 0.0) for r in cond_records) / n, 2),
+                "total_tokens": sum(r.get("efficiency", {}).get("total_tokens", 0) for r in cond_records),
                 "tasks": cond_records,
             }
 
     summary_path = results_root / "summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"\nSaved full benchmark & critique comparison results to {summary_path}")
+    print(f"\nSaved full benchmark & critique comparison results to {summary_path}", flush=True)
 
 
 if __name__ == "__main__":
