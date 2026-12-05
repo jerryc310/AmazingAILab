@@ -1,0 +1,8 @@
+### Design Plan
+
+1. **Layout & Visual Hierarchy:** Single-column stacked card layout (`ds-card`) inside a centered workspace container. Clear typographic scale distinguishing section headers, description text, and interactive controls.
+2. **Accessibility & Persona Adaptations:** High-contrast WCAG AAA compliant text against surfaces. Explicit `aria-labelledby` and `role="switch"` semantics for toggles; visible keyboard focus rings using `--ds-accent`.
+3. **CSS Tokens & Component Classes:** 
+   - `:root` variables: `--ds-bg`, `--ds-surface`, `--ds-ink`, `--ds-accent`, `--ds-radius`.
+   - Reused classes: `.ds-card`, `.ds-btn-primary`.
+4. **Typography & Color Restraint:** System sans-serif stack. Strict palette restriction to Slate (`--ds-bg`, `--ds-surface`, `--ds-ink`) and Blue (`--ds-accent`) for primary actions.

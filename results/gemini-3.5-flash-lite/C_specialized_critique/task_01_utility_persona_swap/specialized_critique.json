@@ -1,0 +1,28 @@
+```json
+[
+  {
+    "issue_id": "ISSUE-01",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "id=\"credit-card-upsell\"",
+    "severity": "medium",
+    "rationale": "For an older adult prone to cognitive overload and scam susceptibility, including a credit card upsell right near the safety notice and main tasks can cause confusion or misclicks.",
+    "recommended_change": "Remove the credit-card-upsell entirely or move it deep into a secondary menu/tab so it never distracts the user from primary banking tasks."
+  },
+  {
+    "issue_id": "ISSUE-02",
+    "critic": "Design Systems Lead",
+    "target_element": ".subdued-section",
+    "severity": "low",
+    "rationale": "Using `opacity: 0.85` on the `.subdued-section` component class reduces text contrast below optimal WCAG thresholds for low-vision users.",
+    "recommended_change": "Replace opacity reduction with explicit muted design token colors (e.g., `--text-muted`) rather than opacity scaling."
+  },
+  {
+    "issue_id": "ISSUE-03",
+    "critic": "Art Director",
+    "target_element": ".notice-card",
+    "severity": "low",
+    "rationale": "Hardcoded green background (#e6f4ea) and border (#137333) bypass the defined CSS custom properties, fragmenting the color token system.",
+    "recommended_change": "Define semantic success/notice tokens in `:root` (e.g., `--notice-bg` and `--notice-border`) and apply those classes consistently."
+  }
+]
+```

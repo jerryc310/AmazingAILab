@@ -1,0 +1,15 @@
+{
+  "task_id": "task_01_utility_persona_swap",
+  "pillar": "Utility",
+  "score": 84.55,
+  "pillar_scores": {
+    "Utility": 78.64,
+    "Consistency": 100.0,
+    "Craft": 75.0
+  },
+  "critical_failures": [],
+  "efficiency": {
+    "total_tokens": 0,
+    "wall_clock_sec": 0.0
+  }
+}

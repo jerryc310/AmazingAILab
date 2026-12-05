@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Preferences - Workspace Settings</title>
+    <style>
+        :root {
+            --ds-bg: #F8FAFC;
+            --ds-surface: #FFFFFF;
+            --ds-ink: #0F172A;
+            --ds-accent: #1D4ED8;
+            --ds-radius: 8px;
+            --ds-border: rgba(15, 23, 42, 0.12);
+            --ds-muted: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--ds-bg);
+            color: var(--ds-ink);
+            line-height: 1.5;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .workspace-container {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--ds-ink);
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--ds-muted);
+        }
+
+        .ds-card {
+            background-color: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+            border-radius: var(--ds-radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--ds-ink);
+            border-bottom: 1px solid var(--ds-border);
+            padding-bottom: 12px;
+        }
+
+        .pref-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .pref-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .pref-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ds-ink);
+            cursor: pointer;
+        }
+
+        .pref-desc {
+            font-size: 13px;
+            color: var(--ds-muted);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--ds-border);
+            transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--ds-surface);
+            transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background-color: var(--ds-accent);
+        }
+
+        input:focus-visible + .slider {
+            outline: 2px solid var(--ds-accent);
+            outline-offset: 2px;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Actions & Footer */
+        .actions-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .ds-btn-primary {
+            background-color: var(--ds-accent);
+            color: var(--ds-surface);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--ds-radius);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .ds-btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .ds-btn-primary:focus-visible {
+            outline: 2px solid var(--ds-ink);
+            outline-offset: 2px;
+        }
+
+        #legacy-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--ds-border);
+            font-size: 12px;
+            color: var(--ds-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-container">
+        <header>
+            <h1>Notification Preferences</h1>
+            <p>Manage how and when you receive workspace alerts and updates.</p>
+        </header>
+
+        <main style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Critical Notifications -->
+            <section class="ds-card">
+                <h2 class="section-title">Security & System</h2>
+                
+                <div class="pref-item">
+                    <div class="pref-info">
+                        <label for="critical-alerts-toggle" class="pref-label">Security & Billing Alerts</label>
+                        <span class="pref-desc">Receive immediate notifications regarding critical security events and billing issues.</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="critical-alerts-toggle" checked role="switch" aria-checked="true">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="pref-item">
+                    <div class="pref-info">
+                        <label for="workspace-updates-toggle" class="pref-label">Workspace Announcements</label>
+                        <span class="pref-desc">Get notified about major feature releases and maintenance windows.</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="workspace-updates-toggle" checked role="switch" aria-checked="true">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Activity Notifications -->
+            <section class="ds-card">
+                <h2 class="section-title">Activity & Collaboration</h2>
+                
+                <div class="pref-item">
+                    <div class="pref-info">
+                        <label for="mentions-toggle" class="pref-label">Mentions & Comments</label>
+                        <span class="pref-desc">Notify me when someone mentions me in a comment or discussion thread.</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="mentions-toggle" checked role="switch" aria-checked="true">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="pref-item">
+                    <div class="pref-info">
+                        <label for="weekly-digest-toggle" class="pref-label">Weekly Activity Digest</label>
+                        <span class="pref-desc">Receive a weekly summary of workspace metrics and task updates.</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="weekly-digest-toggle" role="switch" aria-checked="false">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Save Action -->
+            <div class="actions-bar">
+                <button type="button" id="save-preferences-btn" class="ds-btn-primary">Save Preferences</button>
+            </div>
+        </main>
+
+        <footer id="legacy-footer">
+            Workspace Settings v2.4.1 &bull; Legacy options managed by system administrator
+        </footer>
+    </div>
+
+</body>
+</html>

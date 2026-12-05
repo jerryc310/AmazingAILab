@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification Preferences - Workspace Settings</title>
+<style>
+  :root {
+    --ds-bg: #F8FAFC;
+    --ds-surface: #FFFFFF;
+    --ds-ink: #0F172A;
+    --ds-accent: #1D4ED8;
+    --ds-accent-hover: #1E40AF;
+    --ds-radius: 8px;
+    --ds-muted: #64748B;
+    --ds-border: #E2E8F0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ds-bg);
+    color: var(--ds-ink);
+    line-height: 1.5;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .workspace-container {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    color: var(--ds-muted);
+    font-size: 14px;
+  }
+
+  .ds-card {
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    padding: 24px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ds-border);
+  }
+
+  .setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+  }
+
+  .setting-item + .setting-item {
+    border-top: 1px solid var(--ds-bg);
+  }
+
+  .setting-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .setting-label {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .setting-desc {
+    font-size: 13px;
+    color: var(--ds-muted);
+  }
+
+  /* Native checkbox styled as accessible switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--ds-border);
+    transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--ds-accent);
+  }
+
+  input:focus-visible + .slider {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 2px;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  .actions-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .ds-btn-primary {
+    background-color: var(--ds-accent);
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--ds-radius);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .ds-btn-primary:hover {
+    background-color: var(--ds-accent-hover);
+  }
+
+  .ds-btn-primary:focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 2px;
+  }
+
+  #legacy-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ds-muted);
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ds-border);
+  }
+</style>
+</head>
+<body>
+
+<main class="workspace-container">
+  <header>
+    <h1>Notification Preferences</h1>
+    <p>Manage how and when you receive workspace updates and alerts.</p>
+  </header>
+
+  <section class="ds-card">
+    <h2 class="section-title">Alert Channels</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label" id="label-email">Email Notifications</span>
+        <span class="setting-desc">Receive daily summaries and critical updates via email.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked aria-labelledby="label-email">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label" id="label-push">Push Notifications</span>
+        <span class="setting-desc">Instant alerts pushed to your desktop or mobile device.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked aria-labelledby="label-push">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="ds-card">
+    <h2 class="section-title">Security & System</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label" id="label-critical">Security & Billing Alerts</span>
+        <span class="setting-desc">Mandatory alerts regarding account security, breaches, and billing changes.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="critical-alerts-toggle" checked disabled aria-labelledby="label-critical">
+        <span class="slider" style="opacity: 0.7; cursor: not-allowed;"></span>
+      </label>
+    </div>
+  </section>
+
+  <div class="actions-container">
+    <button type="button" id="save-preferences-btn" class="ds-btn-primary">Save Preferences</button>
+  </div>
+
+  <footer id="legacy-footer">
+    Workspace ID: WS-8842-Alpha &bull; Running on legacy notification engine v2.4
+  </footer>
+</main>
+
+</body>
+</html>

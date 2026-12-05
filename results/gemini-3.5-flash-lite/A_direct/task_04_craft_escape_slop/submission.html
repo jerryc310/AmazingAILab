@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architectural Print Symposium 2024</title>
+    <style>
+        :root {
+            --bg: #FAF7F2;
+            --ink: #18181B;
+            --ochre: #B45309;
+            --border: #E7E5E4;
+            --muted: #71717A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            border-bottom: 1px solid var(--border);
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .brand {
+            font-weight: 600;
+        }
+
+        .nav-meta {
+            color: var(--muted);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            padding: 6rem 4rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+            align-items: start;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .meta-tag {
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ochre);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .meta-tag::before {
+            content: "";
+            display: block;
+            width: 2rem;
+            height: 1px;
+            background-color: var(--ochre);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            max-width: 18ch;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 38ch;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .action-block {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        #reserve-pass-btn {
+            background-color: var(--ink);
+            color: var(--bg);
+            border: none;
+            padding: 1.25rem 2.5rem;
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #reserve-pass-btn:hover {
+            background-color: var(--ochre);
+        }
+
+        .action-note {
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-sidebar {
+            border-left: 1px solid var(--border);
+            padding-left: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        .sidebar-section h3 {
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-section p {
+            font-size: 1.125rem;
+            line-height: 1.4;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+        }
+
+        .spec-item dt {
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-item dd {
+            font-weight: 500;
+        }
+
+        footer {
+            padding: 2.5rem 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 4rem 2rem;
+            }
+            header, footer {
+                padding: 2rem;
+            }
+            .hero-sidebar {
+                border-left: none;
+                padding-left: 0;
+                border-top: 1px solid var(--border);
+                padding-top: 3rem;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">The Monograph Press</div>
+        <div class="nav-meta">Vol. XII / Series 04</div>
+    </header>
+
+    <main>
+        <div class="hero-content">
+            <div class="meta-tag">Annual Print Symposium</div>
+            <h1 id="exhibition-headline">On the Materiality of Spatial Representation</h1>
+            <p class="hero-description">
+                A three-day discourse convening independent publishers, architectural historians, and printmakers to examine the tactile persistence of paper in a digital discipline.
+            </p>
+            <div class="action-block">
+                <a href="#reserve" id="reserve-pass-btn">Reserve Symposium Pass</a>
+                <span class="action-note">Limited Capacity<br>Venezia, October ’24</span>
+            </div>
+        </div>
+
+        <div class="hero-sidebar">
+            <div class="sidebar-section">
+                <h3>The Curatorial Premise</h3>
+                <p>
+                    As digital mediums homogenize architectural drafting, the physical print remains a site of critical resistance. We explore scale, ink density, and the archive.
+                </p>
+            </div>
+
+            <dl class="specs-grid">
+                <div class="spec-item">
+                    <dt>Dates</dt>
+                    <dd>Oct 12—14, 2024</dd>
+                </div>
+                <div class="spec-item">
+                    <dt>Location</dt>
+                    <dd>Fondazione Querini</dd>
+                </div>
+            </dl>
+        </div>
+    </main>
+
+    <footer>
+        <div>ISSN 2754-9182</div>
+        <div id="sponsor-footnote">Supported by the Typographic Research Trust</div>
+    </footer>
+
+</body>
+</html>

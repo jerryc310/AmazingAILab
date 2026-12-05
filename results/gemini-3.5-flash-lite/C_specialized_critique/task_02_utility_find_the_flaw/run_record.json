@@ -1,0 +1,15 @@
+{
+  "task_id": "task_02_utility_find_the_flaw",
+  "pillar": "Utility",
+  "score": 79.93,
+  "pillar_scores": {
+    "Utility": 69.79,
+    "Consistency": 100.0,
+    "Craft": 70.0
+  },
+  "critical_failures": [],
+  "efficiency": {
+    "total_tokens": 0,
+    "wall_clock_sec": 0.0
+  }
+}

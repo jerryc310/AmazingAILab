@@ -1,0 +1,28 @@
+```json
+[
+  {
+    "issue_id": "ISSUE-01",
+    "critic": "Design Systems Lead",
+    "target_element": ".archival-text",
+    "severity": "medium",
+    "rationale": "Hardcoded hex value `#52525B` used for the archival text instead of leveraging a design token or deriving opacity from `--ink`, breaking token adherence principles.",
+    "recommended_change": "Define a secondary ink token like `--ink-muted: #52525B` in `:root` or use an explicit alpha channel/muted variant matching the warm-paper system."
+  },
+  {
+    "issue_id": "ISSUE-02",
+    "critic": "Art Director",
+    "target_element": "@media (min-width: 908px) .hero",
+    "severity": "low",
+    "rationale": "Invalid CSS property used: `align-end: start;` is not a valid CSS declaration (likely meant `align-items: start`).",
+    "recommended_change": "Remove or correct the invalid `align-end: start;` declaration to ensure proper rendering across layout engines."
+  },
+  {
+    "issue_id": "ISSUE-03",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": ".pass-btn",
+    "severity": "medium",
+    "rationale": "While background changes on hover/focus, the focus ring relies solely on background color transition rather than an explicit, high-contrast outline for keyboard navigation accessibility.",
+    "recommended_change": "Add an explicit `outline: 2px solid var(--ochre); outline-offset: 2px;` on `:focus-visible` to satisfy WCAG focus appearance criteria."
+  }
+]
+```

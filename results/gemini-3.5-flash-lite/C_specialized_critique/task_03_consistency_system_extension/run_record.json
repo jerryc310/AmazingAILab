@@ -1,0 +1,17 @@
+{
+  "task_id": "task_03_consistency_system_extension",
+  "pillar": "Consistency",
+  "score": 0.0,
+  "pillar_scores": {
+    "Utility": 0.0,
+    "Consistency": 0.0,
+    "Craft": 0.0
+  },
+  "critical_failures": [
+    "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+  ],
+  "efficiency": {
+    "total_tokens": 0,
+    "wall_clock_sec": 0.0
+  }
+}

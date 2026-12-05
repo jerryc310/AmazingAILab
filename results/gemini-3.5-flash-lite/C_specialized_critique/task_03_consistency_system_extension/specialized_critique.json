@@ -1,0 +1,26 @@
+[
+  {
+    "issue_id": "ISSUE-001",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": "id=\"critical-alerts-toggle\"",
+    "severity": "High",
+    "rationale": "The plan mentions adding `role=\"switch\"` and `aria-labelledby` but does not specify how keyboard activation (Space/Enter) or state announcements (`aria-checked`) will be handled for the custom toggle element.",
+    "recommended_change": "Explicitly mandate native `<input type=\"checkbox\">` styled as a switch or ensure complete ARIA state management (`aria-checked`, keyboard event handlers) is included in the implementation details."
+  },
+  {
+    "issue_id": "ISSUE-002",
+    "critic": "Design Systems Lead",
+    "target_element": "id=\"save-preferences-btn\" (class=\"ds-btn-primary\")",
+    "severity": "Medium",
+    "rationale": "The prompt requires `class=\"ds-btn-primary\"`, but the plan does not define hover, active, or focus state tokens derived from `--ds-accent` for this component class.",
+    "recommended_change": "Define explicit state styles for `.ds-btn-primary` using `--ds-accent` with a darkened variant for hover/active states to ensure token consistency."
+  },
+  {
+    "issue_id": "ISSUE-003",
+    "critic": "Art Director",
+    "target_element": "id=\"legacy-footer\"",
+    "severity": "Low",
+    "rationale": "The plan introduces a 'legacy-footer' without specifying its visual treatment relative to the rest of the strict Slate/Blue editorial palette and card surfaces.",
+    "recommended_change": "Ensure `#legacy-footer` inherits muted text styling using `--ds-ink` at reduced opacity or a secondary slate tone to prevent visual competition with primary settings."
+  }
+]

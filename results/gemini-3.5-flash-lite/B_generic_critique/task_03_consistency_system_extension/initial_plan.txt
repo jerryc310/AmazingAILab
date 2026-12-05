@@ -1,0 +1,15 @@
+### 1. Layout & Visual Hierarchy
+- **Structure:** Single-column centered form layout with a sticky header and secondary footer (`#legacy-footer`).
+- **Hierarchy:** Page title $\rightarrow$ Categorized notification sections (`.ds-card`) $\rightarrow$ Interactive toggles $\rightarrow$ Primary action (`#save-preferences-btn`).
+
+### 2. Accessibility & Persona Adaptations
+- **A11y:** Explicit `<label>` associations for all toggles, high-contrast focus rings (`outline: 2px solid var(--ds-accent)`), and ARIA attributes for switch states (`role="switch"`).
+- **Keyboard Nav:** Logical tab order through interactive controls to the save button.
+
+### 3. CSS Tokens & Component Classes
+- **Root Variables:** `--ds-bg: #F8FAFC; --ds-surface: #FFFFFF; --ds-ink: #0F172A; --ds-accent: #1D4ED8; --ds-radius: 8px;`
+- **Component Classes:** `.ds-card` (surface container with `--ds-radius`), `.ds-btn-primary` (accent-filled button).
+
+### 4. Typography & Color Restraint
+- **Typography:** System sans-serif stack with strict weight hierarchy (600 for headings, 400 for body, 500 for interactive labels).
+- **Color:** Strict adherence to the 4-color palette (`--ds-bg`, `--ds-surface`, `--ds-ink`, `--ds-accent`) to maintain enterprise workspace consistency.

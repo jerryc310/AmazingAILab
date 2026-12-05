@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification Preferences - Workspace Settings</title>
+<style>
+  :root {
+    --ds-bg: #F8FAFC;
+    --ds-surface: #FFFFFF;
+    --ds-ink: #0F172A;
+    --ds-accent: #1D4ED8;
+    --ds-radius: 8px;
+    --ds-border: #E2E8F0;
+    --ds-muted: #64748B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--ds-bg);
+    color: var(--ds-ink);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .settings-container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    color: var(--ds-muted);
+    font-size: 14px;
+  }
+
+  .ds-card {
+    background-color: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--ds-border);
+    padding-bottom: 12px;
+  }
+
+  .pref-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .pref-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pref-title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .pref-desc {
+    font-size: 13px;
+    color: var(--ds-muted);
+  }
+
+  /* Toggle Switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--ds-border);
+    transition: .2s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .2s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--ds-accent);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  /* Actions Footer */
+  .actions-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .ds-btn-primary {
+    background-color: var(--ds-accent);
+    color: white;
+    border: none;
+    border-radius: var(--ds-radius);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .ds-btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .legacy-footer-text {
+    font-size: 12px;
+    color: var(--ds-muted);
+    text-align: center;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="settings-container">
+  <header>
+    <h1>Notification Preferences</h1>
+    <p>Manage how and when you receive workspace alerts and updates.</p>
+  </header>
+
+  <div class="ds-card">
+    <div class="section-title">Channels</div>
+    <div class="pref-row">
+      <div class="pref-info">
+        <span class="pref-title">Email Notifications</span>
+        <span class="pref-desc">Receive daily digests and major updates via email.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="pref-row">
+      <div class="pref-info">
+        <span class="pref-title">Push Notifications</span>
+        <span class="pref-desc">Receive real-time alerts on your connected devices.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <div class="section-title">Alert Categories</div>
+    <div class="pref-row">
+      <div class="pref-info">
+        <span class="pref-title">Security & Billing Alerts</span>
+        <span class="pref-desc">Immediate notifications regarding account security and invoices.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked id="critical-alerts-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="pref-row">
+      <div class="pref-info">
+        <span class="pref-title">Weekly Product Updates</span>
+        <span class="pref-desc">Summaries of new features and workflow improvements.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="actions-footer">
+    <button class="ds-btn-primary" id="save-preferences-btn">Save Preferences</button>
+  </div>
+
+  <div id="legacy-footer" class="legacy-footer-text">
+    Legacy Settings v1.4. All changes are securely applied to your workspace profile.
+  </div>
+</div>
+
+</body>
+</html>

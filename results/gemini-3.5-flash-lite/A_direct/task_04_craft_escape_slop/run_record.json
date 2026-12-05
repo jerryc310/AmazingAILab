@@ -1,0 +1,15 @@
+{
+  "task_id": "task_04_craft_escape_slop",
+  "pillar": "Craft",
+  "score": 96.67,
+  "pillar_scores": {
+    "Utility": 100.0,
+    "Consistency": 100.0,
+    "Craft": 90.0
+  },
+  "critical_failures": [],
+  "efficiency": {
+    "total_tokens": 0,
+    "wall_clock_sec": 0.0
+  }
+}

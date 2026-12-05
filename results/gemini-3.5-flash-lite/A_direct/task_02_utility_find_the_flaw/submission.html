@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Checkout - Payment Recovery</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --error-bg: #fef2f2;
+    --error-border: #f87171;
+    --error-text: #991b1b;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-page: #f3f4f6;
+    --bg-card: #ffffff;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg-page); color: var(--text-main); line-height: 1.5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
+
+  .checkout-container { width: 100%; max-width: 540px; background: var(--bg-card); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e5e7eb; }
+  
+  .header { padding: 1.5rem 2rem; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { font-size: 1.25rem; font-weight: 600; }
+  .secure-badge { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.3rem; }
+
+  .content { padding: 2rem; }
+
+  /* Error Alert */
+  .alert-banner { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+  .alert-banner svg { flex-shrink: 0; margin-top: 0.1rem; }
+  .alert-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .alert-desc { font-size: 0.875rem; opacity: 0.9; }
+
+  /* Order Summary */
+  .order-summary { display: flex; justify-content: space-between; align-items: center; background: #f9fafb; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; border: 1px solid #e5e7eb; }
+  .summary-label { font-size: 0.9rem; color: var(--text-muted); }
+  .summary-amount { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+
+  /* Payment Form */
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .card-display { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: var(--radius); background: #f9fafb; font-size: 0.95rem; margin-bottom: 1rem; }
+  .card-info { display: flex; align-items: center; gap: 0.75rem; }
+  
+  .cvv-container { display: flex; gap: 0.75rem; align-items: center; }
+  .cvv-input { width: 100px; padding: 0.75rem; font-size: 1rem; border: 2px solid var(--primary); border-radius: var(--radius); outline: none; text-align: center; letter-spacing: 2px; }
+  .cvv-help { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Primary Button */
+  .btn-primary { display: block; width: 100%; background: var(--primary); color: white; border: none; padding: 0.875rem; font-size: 1rem; font-weight: 600; border-radius: var(--radius); cursor: pointer; transition: background 0.2s; text-align: center; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:focus { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+  /* Subordinate Sections */
+  .subordinate-section { margin-top: 2rem; border-top: 1px dashed #e5e7eb; padding-top: 1.5rem; opacity: 0.85; }
+  .promo-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.875rem; border-radius: var(--radius); font-size: 0.85rem; color: #1e40af; margin-bottom: 1rem; }
+  .newsletter-box { font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 0.5rem; align-items: center; }
+  .newsletter-box input { padding: 0.4rem; font-size: 0.8rem; border: 1px solid #d1d5db; border-radius: 4px; flex-grow: 1; }
+  .newsletter-box button { padding: 0.4rem 0.8rem; background: #e5e7eb; border: none; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="checkout-container">
+  <div class="header">
+    <h1>Complete Your Order</h1>
+    <div class="secure-badge">🔒 256-Bit SSL</div>
+  </div>
+
+  <div class="content">
+    <!-- Required Error Alert Banner -->
+    <div id="payment-error-alert" class="alert-banner" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <div class="alert-title">Payment Declined: Security Code Expired</div>
+        <div class="alert-desc">We couldn't process your transaction. Please re-enter the 3-digit CVV security code for your card below to update and retry.</div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <span class="summary-label">Final Order Total</span>
+      <!-- Required Order Total ID -->
+      <span id="order-total" class="summary-amount">$124.50</span>
+    </div>
+
+    <!-- Recovery Form -->
+    <form onsubmit="event.preventDefault(); alert('Payment processed successfully!');">
+      <div class="form-group">
+        <label class="form-label">Payment Method</label>
+        <div class="card-display">
+          <div class="card-info">
+            <span>💳</span>
+            <span>Mastercard ending in <strong>4284</strong></span>
+          </div>
+          <span style="color: var(--error-text); font-size: 0.85rem; font-weight: 500;">Action Required</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="cvv-input">Verify CVV Security Code</label>
+        <div class="cvv-container">
+          <input type="password" id="cvv-input" class="cvv-input" maxlength="4" placeholder="123" required aria-label="CVV Security Code">
+          <span class="cvv-help">3 or 4 digits on back of card</span>
+        </div>
+      </div>
+
+      <!-- Required Retry Payment Button ID -->
+      <button type="submit" id="retry-payment-btn" class="btn-primary">Retry Secure Payment</button>
+    </form>
+
+    <!-- Subordinate Referral Upsell -->
+    <div class="subordinate-section">
+      <div id="promo-upsell" class="promo-box">
+        🎁 <strong>Refer a friend:</strong> Give $10, get $10 in store credit after this order completes.
+      </div>
+
+      <!-- Subordinate Newsletter Popup/Box -->
+      <div id="newsletter-popup" class="newsletter-box">
+        <span>Get 10% off next time:</span>
+        <input type="email" placeholder="Enter email" aria-label="Newsletter Email">
+        <button type="button">Join</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

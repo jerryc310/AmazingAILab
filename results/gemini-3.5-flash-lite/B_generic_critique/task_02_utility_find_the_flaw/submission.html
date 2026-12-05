@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Payment Recovery</title>
+<style>
+  :root {
+    --bg-color: #f4f6f8;
+    --surface-color: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --error-bg: #fef2f2;
+    --error-border: #f87171;
+    --error-text: #991b1b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --border-color: #e5e7eb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .recovery-container {
+    background: var(--surface-color);
+    width: 100%;
+    max-width: 480px;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .alert-banner {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .alert-banner h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .order-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  #order-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .recovery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input[type="text"] {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.875rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .subordinate-section {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    opacity: 0.85;
+  }
+
+  .promo-box, .newsletter-box {
+    background: #f9fafb;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .promo-box h3, .newsletter-box h3 {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+  }
+</style>
+</head>
+<body>
+
+<main class="recovery-container">
+  <!-- Primary Payment Error Alert -->
+  <div id="payment-error-alert" class="alert-banner" role="alert">
+    <h2>⚠️ Payment Declined</h2>
+    <p>We couldn't process your payment because your card's security code (CVV) has expired or was entered incorrectly. Please update it below to complete your order.</p>
+  </div>
+
+  <!-- Order Total Summary -->
+  <div class="order-summary">
+    <span>Final Order Total</span>
+    <span id="order-total">$124.50</span>
+  </div>
+
+  <!-- Inline Recovery Form -->
+  <form class="recovery-form" onsubmit="event.preventDefault();">
+    <div class="form-group">
+      <label for="cvv-input">Security Code (CVV / CVC)</label>
+      <input type="text" id="cvv-input" inputmode="numeric" pattern="\d*" placeholder="123" maxlength="4" required aria-describedby="payment-error-alert">
+    </div>
+
+    <button type="submit" id="retry-payment-btn" class="btn-primary">Retry Secure Payment</button>
+  </form>
+
+  <!-- Subordinate Sections -->
+  <div class="subordinate-section">
+    <div id="promo-upsell" class="promo-box">
+      <h3>Refer a Friend, Get $10</h3>
+      <p>Love our service? Share your unique link after checkout to earn rewards.</p>
+    </div>
+
+    <div id="newsletter-popup" class="newsletter-box">
+      <h3>Stay Updated</h3>
+      <p>Opt-in for occasional deals and product updates. No spam ever.</p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+* **Missing Required IDs**: The proposed HTML markup omitted the `id="promo-upsell"` and `id="newsletter-popup"` attributes specified in the task brief on the respective subordinate containers. *(Correction: Ensure IDs are explicitly added to the DOM elements).*
+* **Form UX Improvement**: The CVV input field lacks a `pattern="\d*"` or `inputmode="numeric"` attribute, which fails to trigger the numeric keypad on mobile devices for this specific payment-recovery flow.
+* **Focus State**: While the primary button has a good focus-visible state, the input field relies solely on browser defaults combined with a custom box-shadow. Standardizing outline properties will improve high-contrast mode accessibility.

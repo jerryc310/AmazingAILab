@@ -1,0 +1,3 @@
+- **Missing ID Verification:** Ensure the toggle for security & billing alerts explicitly receives `id="critical-alerts-toggle"` in the implementation, as it is omitted from the plan's layout section.
+- **Footer Placement:** The plan introduces a sticky header and secondary footer (`#legacy-footer`); clarify that the footer remains static or correctly positioned to prevent overlapping form content on smaller viewports.
+- **Token Completeness:** While the five base CSS variables are listed, ensure text/border secondary states derive cleanly from `--ds-ink` and `--ds-surface` without introducing unapproved hex codes.

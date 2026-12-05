@@ -1,0 +1,171 @@
+### Design Plan
+
+1. **Layout & Visual Hierarchy:** Asymmetric editorial grid. Generous whitespace with off-center alignment. Large, overlapping typography for the symposium title, flanked by metadata (date, location). Clean horizontal split between the main hero hook and secondary registration/archival details.
+2. **Accessibility & Persona Adaptations:** High-contrast zinc ink on warm paper ensures WCAG AAA compliance. Clear focus states with warm ochre outlines. Semantic HTML structure for screen readers.
+3. **CSS Tokens & Component Classes:** 
+   - `--bg: #FAF7F2;` `--ink: #18181B;` `--ochre: #B45309;` `--border: #E7E5E4;`
+   - Classes: `.editorial-grid`, `.hero-title`, `.meta-block`, `.btn-reserve`, `.archival-credit`.
+4. **Typography & Color Restraint:** Serif display font (Georgia/Playfair style) paired with clean grotesque sans for metadata. Strict 3-color palette: warm paper, deep ink, ochre accent. No gradients, shadows, or rounded SaaS card clutter.
+
+---```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architectural Print Symposium</title>
+    <style>
+        :root {
+            --bg: #FAF7F2;
+            --ink: #18181B;
+            --ochre: #B45309;
+            --border: #E7E5E4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: end;
+            margin: 6rem 0;
+        }
+
+        @media (max-width: 900px) {
+            .hero-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin: 3rem 0;
+            }
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(3rem, 6vw, 6.5rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .hero-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            border-left: 1px solid var(--border);
+            padding-left: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-sidebar {
+                border-left: none;
+                padding-left: 0;
+                border-top: 1px solid var(--border);
+                padding-top: 2rem;
+            }
+        }
+
+        .meta-group p {
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: #52525B;
+        }
+
+        .meta-group strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .btn-reserve {
+            display: inline-block;
+            background-color: var(--ink);
+            color: var(--bg);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+            border: 1px solid var(--ink);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-reserve:hover,
+        .btn-reserve:focus {
+            background-color: var(--ochre);
+            border-color: var(--ochre);
+            outline: none;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            font-size: 0.8125rem;
+            color: #71717A;
+        }
+
+        .accent-text {
+            color: var(--ochre);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>Annual Symposium 04</div>
+        <div>London / Fall 2024</div>
+    </header>
+
+    <main class="hero-main">
+        <div>
+            <h1 id="exhibition-headline">The Politics of the Paper Blueprint</h1>
+        </div>
+        <div class="hero-sidebar">
+            <div class="meta-group">
+                <p>A three-day discourse exploring tactile media, independent publishing, and radical spatial representation in architecture.</p>
+                <p style="margin-top: 1rem;"><strong>Oct 12–14</strong><br>The Archivist Hall, Clerkenwell</p>
+            </div>
+            <div>
+                <a href="#reserve" id="reserve-pass-btn" class="btn-reserve">Reserve Symposium Pass</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div>Published by the Independent Architecture Press</div>
+        <div id="sponsor-footnote" class="accent-text">Archival collection supported by the Bureau of Spatial Studies.</div>
+    </footer>
+
+</body>
+</html>
+```

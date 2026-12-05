@@ -1,0 +1,5 @@
+* **Missing ID:** The required `id="exhibition-headline"` is correctly placed on the `<h1>`, but verify all dynamic states.
+* **Typography Refinement:** The serif font relies on standard system fallbacks; explicitly define `@import` for a distinctive editorial serif like *Newsreader* or *Instrument Serif* to elevate the print aesthetic.
+* **Layout Asymmetry:** The two-column grid with a left border feels slightly corporate. Replace the solid sidebar border with pure negative space and typography alignment to achieve a truer avant-garde editorial feel.
+* **Focus States:** The `.btn-reserve` focus state uses `outline: none;` without providing a visible custom outline ring. Add a distinct warm ochre outline offset for accessibility.
+* **Color Contrast:** Ensure the secondary text `#71717A` against `#FAF7F2` meets strict AAA contrast ratios; darken to `#52525B` if necessary.

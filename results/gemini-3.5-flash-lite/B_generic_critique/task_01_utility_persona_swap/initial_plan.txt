@@ -1,0 +1,20 @@
+### 1. Layout & Visual Hierarchy
+* **Single-column, linear layout** prioritizing top-to-bottom reading order.
+* **Hero Section:** Prominent checking balance (`id="account-balance"`) with high-contrast, large-scale typography.
+* **Primary Action:** Full-width, high-target "Pay Utility Bill" button (`id="pay-bill-cta"`) placed immediately below the balance.
+* **Secondary/De-emphasized Elements:** Fraud reminder (`id="scam-safety-notice"`), followed quietly at the footer by the credit card upsell (`id="credit-card-upsell"`) and market ticker (`id="market-ticker"`).
+
+### 2. Accessibility & Persona Adaptations
+* **Target User:** 74-year-old with mild low vision.
+* **Touch Targets:** Minimum 56px height for all interactive elements.
+* **Contrast:** WCAG AAA compliant (dark navy text on cream background, bright focus rings).
+* **Cognitive Load:** Jargon-free language, generous whitespace, and strict avoidance of complex financial charts.
+
+### 3. CSS Tokens & Component Classes
+* `--bg-color: #F8F9FA;` `--surface: #FFFFFF;` `--text-main: #111827;` `--primary: #004B87;` `--primary-hover: #003366;` `--border: #D1D5DB;`
+* Classes: `.card`, `.btn-primary`, `.text-large`, `.visually-hidden`.
+
+### 4. Typography & Color Restraint
+* **Font Family:** System sans-serif (`ui-sans-serif, system-ui, sans-serif`).
+* **Scale:** Base 18px, headings 28px–36px, weights 600/700 for readability.
+* **Palette:** Restrained neutral background, deep navy for text/primary actions, emerald green for positive confirmation cues.

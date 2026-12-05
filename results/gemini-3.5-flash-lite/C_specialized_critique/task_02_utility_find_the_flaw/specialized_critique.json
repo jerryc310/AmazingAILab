@@ -1,0 +1,28 @@
+```json
+[
+  {
+    "issue_id": "ISSUE-01",
+    "critic": "UX Researcher / Usability Expert",
+    "target_element": ".recovery-hint",
+    "severity": "medium",
+    "rationale": "There is a typographical error in the CSS definition for `.recovery-hint` where `margin-top: 0.25krem;` contains an invalid unit (`krem`), which will cause the browser to ignore the declaration and potentially collapse spacing between the input and the helper text.",
+    "recommended_change": "Change `margin-top: 0.25krem;` to `margin-top: 0.25rem;`."
+  },
+  {
+    "issue_id": "ISSUE-02",
+    "critic": "Design Systems Lead",
+    "target_element": "input[type=\"text\"]",
+    "severity": "low",
+    "rationale": "The border radius for form inputs is `6px`, while the container uses `12px` and alert/summary boxes use `8px`. Introducing a third border-radius token creates slight inconsistency in the component hierarchy.",
+    "recommended_change": "Standardize smaller interactive elements and inner boxes to use an 8px radius token (`--radius-sm: 8px`) for token alignment across components."
+  },
+  {
+    "issue_id": "ISSUE-03",
+    "critic": "Art Director",
+    "target_element": ".alert",
+    "severity": "low",
+    "rationale": "The error alert text color uses the pure variable `--error` (#dc2626) directly against a light red background (`--error-bg: #fee2e2`), which can sometimes feel harsh or lack sufficient dark contrast depth for editorial polish.",
+    "recommended_change": "Define a darker specific text shade for the alert (e.g., `--error-text: #991b1b`) to improve editorial contrast and readability."
+  }
+]
+```
