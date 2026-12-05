@@ -1,0 +1,466 @@
+{
+  "gemini-3.5-flash-lite": {
+    "A_direct": {
+      "overall": 65.75,
+      "Utility": 67.24,
+      "Consistency": 75.0,
+      "Craft": 55.0,
+      "total_tokens": 0,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 84.55,
+          "pillar_scores": {
+            "Utility": 78.64,
+            "Consistency": 100.0,
+            "Craft": 75.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 81.77,
+          "pillar_scores": {
+            "Utility": 90.32,
+            "Consistency": 100.0,
+            "Craft": 55.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 0.0,
+          "pillar_scores": {
+            "Utility": 0.0,
+            "Consistency": 0.0,
+            "Craft": 0.0
+          },
+          "critical_failures": [
+            "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+          ],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 96.67,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 90.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        }
+      ]
+    },
+    "B_generic_critique": {
+      "overall": 68.33,
+      "Utility": 68.75,
+      "Consistency": 75.0,
+      "Craft": 61.25,
+      "total_tokens": 0,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 93.33,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 80.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 85.0,
+          "pillar_scores": {
+            "Utility": 75.0,
+            "Consistency": 100.0,
+            "Craft": 80.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 0.0,
+          "pillar_scores": {
+            "Utility": 0.0,
+            "Consistency": 0.0,
+            "Craft": 0.0
+          },
+          "critical_failures": [
+            "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+          ],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 95.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 85.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        }
+      ]
+    },
+    "C_specialized_critique": {
+      "overall": 68.62,
+      "Utility": 63.36,
+      "Consistency": 75.0,
+      "Craft": 67.5,
+      "total_tokens": 0,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 94.55,
+          "pillar_scores": {
+            "Utility": 83.66,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 79.93,
+          "pillar_scores": {
+            "Utility": 69.79,
+            "Consistency": 100.0,
+            "Craft": 70.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 0.0,
+          "pillar_scores": {
+            "Utility": 0.0,
+            "Consistency": 0.0,
+            "Craft": 0.0
+          },
+          "critical_failures": [
+            "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+          ],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 100.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "total_tokens": 0,
+            "wall_clock_sec": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "gemini-3.1-flash-lite": {
+    "A_direct": {
+      "overall": 65.54,
+      "Utility": 57.86,
+      "Consistency": 75.0,
+      "Craft": 63.75,
+      "total_tokens": 4732,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 78.95,
+          "pillar_scores": {
+            "Utility": 61.85,
+            "Consistency": 100.0,
+            "Craft": 75.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 215,
+            "completion_tokens": 954,
+            "wall_clock_sec": 7.01,
+            "critique_issues_logged": 0,
+            "total_tokens": 1169
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 83.2,
+          "pillar_scores": {
+            "Utility": 69.6,
+            "Consistency": 100.0,
+            "Craft": 80.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 198,
+            "completion_tokens": 989,
+            "wall_clock_sec": 3.42,
+            "critique_issues_logged": 0,
+            "total_tokens": 1187
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 0.0,
+          "pillar_scores": {
+            "Utility": 0.0,
+            "Consistency": 0.0,
+            "Craft": 0.0
+          },
+          "critical_failures": [
+            "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+          ],
+          "efficiency": {
+            "prompt_tokens": 245,
+            "completion_tokens": 976,
+            "wall_clock_sec": 7.0,
+            "critique_issues_logged": 0,
+            "total_tokens": 1221
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 100.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 212,
+            "completion_tokens": 943,
+            "wall_clock_sec": 4.27,
+            "critique_issues_logged": 0,
+            "total_tokens": 1155
+          }
+        }
+      ]
+    },
+    "B_generic_critique": {
+      "overall": 88.08,
+      "Utility": 76.74,
+      "Consistency": 100.0,
+      "Craft": 87.5,
+      "total_tokens": 17018,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 100.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 2748,
+            "completion_tokens": 1997,
+            "wall_clock_sec": 11.33,
+            "critique_issues_logged": 0,
+            "total_tokens": 4745
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 83.44,
+          "pillar_scores": {
+            "Utility": 70.33,
+            "Consistency": 100.0,
+            "Craft": 80.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 2018,
+            "completion_tokens": 1814,
+            "wall_clock_sec": 9.03,
+            "critique_issues_logged": 0,
+            "total_tokens": 3832
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 68.88,
+          "pillar_scores": {
+            "Utility": 36.63,
+            "Consistency": 100.0,
+            "Craft": 70.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 2361,
+            "completion_tokens": 1829,
+            "wall_clock_sec": 11.95,
+            "critique_issues_logged": 0,
+            "total_tokens": 4190
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 100.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 2370,
+            "completion_tokens": 1881,
+            "wall_clock_sec": 10.31,
+            "critique_issues_logged": 0,
+            "total_tokens": 4251
+          }
+        }
+      ]
+    },
+    "C_specialized_critique": {
+      "overall": 69.18,
+      "Utility": 67.55,
+      "Consistency": 72.5,
+      "Craft": 67.5,
+      "total_tokens": 22835,
+      "tasks": [
+        {
+          "task_id": "task_01_utility_persona_swap",
+          "pillar": "Utility",
+          "score": 100.0,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 100.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 3373,
+            "completion_tokens": 2660,
+            "wall_clock_sec": 35.47,
+            "critique_issues_logged": 6,
+            "total_tokens": 6033
+          }
+        },
+        {
+          "task_id": "task_02_utility_find_the_flaw",
+          "pillar": "Utility",
+          "score": 80.06,
+          "pillar_scores": {
+            "Utility": 70.18,
+            "Consistency": 100.0,
+            "Craft": 70.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 2851,
+            "completion_tokens": 2629,
+            "wall_clock_sec": 23.27,
+            "critique_issues_logged": 6,
+            "total_tokens": 5480
+          }
+        },
+        {
+          "task_id": "task_03_consistency_system_extension",
+          "pillar": "Consistency",
+          "score": 0.0,
+          "pillar_scores": {
+            "Utility": 0.0,
+            "Consistency": 0.0,
+            "Craft": 0.0
+          },
+          "critical_failures": [
+            "Missing or zero-size target IDs: ['critical-alerts-toggle']"
+          ],
+          "efficiency": {
+            "prompt_tokens": 3019,
+            "completion_tokens": 2446,
+            "wall_clock_sec": 13.44,
+            "critique_issues_logged": 5,
+            "total_tokens": 5465
+          }
+        },
+        {
+          "task_id": "task_04_craft_escape_slop",
+          "pillar": "Craft",
+          "score": 96.67,
+          "pillar_scores": {
+            "Utility": 100.0,
+            "Consistency": 90.0,
+            "Craft": 100.0
+          },
+          "critical_failures": [],
+          "efficiency": {
+            "prompt_tokens": 3189,
+            "completion_tokens": 2668,
+            "wall_clock_sec": 14.44,
+            "critique_issues_logged": 5,
+            "total_tokens": 5857
+          }
+        }
+      ]
+    }
+  }
+}
