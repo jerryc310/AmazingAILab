@@ -38,6 +38,7 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
         client = OpenAI(
             api_key=os.environ["AI_GATEWAY_API_KEY"],
             base_url="https://ai-gateway.vercel.sh/v1",
+            timeout=45.0,
         )
         models = [
             {"name": "claude-sonnet", "model_id": "anthropic/claude-3-5-sonnet-20241022"},
@@ -50,16 +51,17 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
         client = OpenAI(
             api_key=os.environ["GEMINI_API_KEY"],
             base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+            timeout=45.0,
         )
         models = [
-            {"name": "gemini-4-hydrogen", "model_id": "gemini-4-hydrogen"},
             {"name": "gemini-3.8-flash", "model_id": "gemini-3.8-flash"},
-            {"name": "gemma-4-31b", "model_id": "gemma-4-31b-it"},
+            {"name": "gemini-3.6-flash", "model_id": "gemini-3.6-flash"},
+            {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
         ]
         return client, models
 
     if os.environ.get("OPENAI_API_KEY"):
-        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=45.0)
         models = [
             {"name": "gpt-4o", "model_id": "gpt-4o"},
             {"name": "gpt-4o-mini", "model_id": "gpt-4o-mini"},
@@ -188,6 +190,7 @@ def main():
                 try:
                     artifact = run_condition(client, m["model_id"], task, cond, run_dir)
                     grade = grade_submission(str(tf), artifact["html_path"], out_dir=str(run_dir))
+                    time.sleep(2)
                     record = {
                         "task_id": tid,
                         "pillar": task.get("pillar", "General"),
