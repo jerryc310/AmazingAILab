@@ -1,0 +1,12 @@
+{
+  "task_id": "task_03_consistency_system_extension",
+  "pillar": "Consistency",
+  "evaluation_type": "Design System Extension",
+  "persona": "Product team extending an existing B2B workspace settings app with a new Notification Preferences module.",
+  "viewport": { "width": 1280, "height": 800 },
+  "target_ids": ["save-preferences-btn", "critical-alerts-toggle"],
+  "distractor_ids": ["legacy-footer"],
+  "required_tokens": ["--ds-bg", "--ds-surface", "--ds-ink", "--ds-accent", "--ds-radius"],
+  "required_classes": ["ds-card", "ds-btn-primary"],
+  "prompt": "Extend an existing workspace settings interface by building a Notification Preferences screen that strictly reuses the supplied design tokens and component classes. Define and use these exact CSS variables in :root and throughout your styles: --ds-bg: #F8FAFC; --ds-surface: #FFFFFF; --ds-ink: #0F172A; --ds-accent: #1D4ED8; --ds-radius: 8px; and apply the exact classes class=\"ds-card\" on settings containers and class=\"ds-btn-primary\" on the primary save button (do not invent conflicting button styles or arbitrary border radii). You MUST include these exact HTML element IDs: id=\"critical-alerts-toggle\" on the security & billing alerts control, id=\"save-preferences-btn\" on the primary save button, and id=\"legacy-footer\" on the secondary settings footer."
+}
