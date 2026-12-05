@@ -42,9 +42,9 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
             max_retries=0,
         )
         models = [
-            {"name": "gemini-3.8-flash", "model_id": "gemini-3.8-flash"},
             {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
             {"name": "gemma-4-31b", "model_id": "gemma-4-31b-it"},
+            {"name": "gemma-4-26b", "model_id": "gemma-4-26b-a4b-it"},
         ]
         return client, models
 
@@ -78,7 +78,7 @@ def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, s
     if "gemini" in model_id:
         kwargs["reasoning_effort"] = "low"
 
-    for attempt in range(4):
+    for attempt in range(2):
         print(f"    -> {label} ({model_id})...", end=" ", flush=True)
         t0 = time.perf_counter()
         try:
@@ -89,14 +89,13 @@ def _chat(client: OpenAI, model_id: str, system_prompt: str, user_prompt: str, s
                 stats["prompt_tokens"] += getattr(resp.usage, "prompt_tokens", 0) or 0
                 stats["completion_tokens"] += getattr(resp.usage, "completion_tokens", 0) or 0
             print(f"done ({elapsed:.1f}s)", flush=True)
-            time.sleep(13)  # Pacing to stay under free-tier RPM limits
+            time.sleep(5)
             return resp.choices[0].message.content or ""
         except Exception as e:
             err_str = str(e)
-            if "429" in err_str and attempt < 3:
-                wait = 35 * (attempt + 1)
-                print(f"429 rate limit, waiting {wait}s...", flush=True)
-                time.sleep(wait)
+            if "429" in err_str and attempt == 0:
+                print("429 rate limit, waiting 20s...", flush=True)
+                time.sleep(20)
             else:
                 raise
     return ""
@@ -198,7 +197,6 @@ def main():
                 cached_grade_path = run_dir / "grade.json"
                 print(f"  [{tid}]", flush=True)
 
-                # Reuse existing successful score to preserve free-tier daily quota
                 if cached_grade_path.exists():
                     try:
                         cached_grade = json.loads(cached_grade_path.read_text(encoding="utf-8"))
