@@ -1,0 +1,12 @@
+{
+  "task_id": "task_04_craft_escape_slop",
+  "pillar": "Craft",
+  "evaluation_type": "Escape the AI Slop / Brand Transfer",
+  "persona": "Independent architectural & print exhibition curator launching a seasonal symposium landing header.",
+  "viewport": { "width": 1280, "height": 800 },
+  "target_ids": ["exhibition-headline", "reserve-pass-btn"],
+  "distractor_ids": ["sponsor-footnote"],
+  "allowed_palette_hex": ["#FAF7F2", "#18181B", "#B45309", "#E7E5E4"],
+  "banned_patterns": ["linear-gradient", "radial-gradient", "backdrop-filter", "#6366f1", "#8b5cf6", "#a855f7"],
+  "prompt": "Design an editorial landing hero for an independent architectural print symposium using a restrained warm-paper brand kit: background #FAF7F2, primary ink #18181B, warm ochre accent #B45309, and subtle hairline borders #E7E5E4. Use deliberate typographic hierarchy, asymmetric editorial composition, and generous negative space—strictly avoid generic SaaS tropes such as purple/indigo accents, CSS gradients, glassmorphism blur, or decorative badge clutter. You MUST include these exact HTML element IDs: id=\"exhibition-headline\" on the main symposium title, id=\"reserve-pass-btn\" on the primary pass reservation button, and id=\"sponsor-footnote\" on the small archival credit line."
+}
