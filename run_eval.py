@@ -43,8 +43,8 @@ def get_client_and_models() -> tuple[OpenAI, list[dict]]:
         )
         models = [
             {"name": "gemini-3.5-flash-lite", "model_id": "gemini-3.5-flash-lite"},
-            {"name": "gemma-4-31b", "model_id": "gemma-4-31b-it"},
-            {"name": "gemma-4-26b", "model_id": "gemma-4-26b-a4b-it"},
+            {"name": "gemini-3.6-flash", "model_id": "gemini-3.6-flash"},
+            {"name": "gemini-3.7-flash", "model_id": "gemini-3.7-flash"},
         ]
         return client, models
 
