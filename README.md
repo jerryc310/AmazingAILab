@@ -1,80 +1,73 @@
-# AmazingAILab
+# Chew — Design Judgment & Critique Benchmark
+**Team 76 — Design Track | Cornell Frontier AI Hackathon**
 
-# EyeMap-Bench: Evaluating Visual Hierarchy & Attention Management in Generative UI
+**Chew** evaluates whether LLMs can design like a product designer across **Utility** (persona fit & task completion), **Consistency** (design-system token & DOM adherence), and **Craft** (editorial hierarchy, WCAG contrast, and anti-slop restraint)—and tests how pre-generation critique loops (`A_direct` vs. `B_generic_critique` vs. `C_specialized_critique`) impact design quality and token cost.
 
-**Team 76 — Design Track | Frontier AI Evals Hackathon**
-
-EyeMap-Bench is a deterministic, code-graded evaluation suite that measures whether AI-generated user interfaces actually guide human visual attention toward task-critical elements (primary CTAs, key metrics, critical alerts) rather than burying them in visual clutter.
+- **Interactive Figma Prototype:** [Chew Full Flow](https://www.figma.com/design/SMf1dpHR9eVprckPmBmBkT/chew?node-id=40-497&t=4MFExQYfpy2WsKXt-1)
+- **Evaluated Models:** `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` (24 paired runs across 4 tasks × 3 critique conditions)
 
 ---
 
-## 1. Why This Matters: Better Than What Exists
-
-Existing UI/UX benchmarks evaluate surface aesthetics, token adherence, or bug detection, but none measure **perceptual attention allocation**:
+## 1. Why Existing Evals Miss Design Judgment
+Existing UI/UX benchmarks test surface aesthetics, pixel replication, or isolated bug detection without modeling user personas, design-system token constraints, or pre-generation design critique:
 
 | Benchmark | What It Measures | What It Misses |
 | :--- | :--- | :--- |
-| **UI-Bench / Design Arena** | Blind human aesthetic preference ("which looks nicer?") | Whether users actually notice the primary action or critical warning |
-| **open-design-system-bench** | CSS design-token & component compliance | Visual prominence, contrast hierarchy, and figure-ground separation |
-| **RefCraft** | Visual style fidelity to a reference page | Task-driven attention prioritization under information density |
-| **ScreenProof** | Detection of planted UI defects/bugs | Whether an otherwise valid layout fails to direct gaze to key elements |
-| **EyeMap-Bench (Ours)** | **Predicted human fixation alignment on primary targets vs. distractors** | **Bridges perceptual vision science with deterministic DOM/layout grading** |
+| **UI-Bench / Design Arena** | Blind human aesthetic preference ("which looks nicer?") | Persona fit, older-adult legibility, and functional task completion |
+| **open-design-system-bench** | CSS design-token & component compliance | Perceptual attention hierarchy and anti-slop editorial craft |
+| **RefCraft** | Visual style fidelity to a reference screenshot | Generative design judgment when adapting to new personas or constraints |
+| **ScreenProof** | Detection of planted UI defects | How pre-generation design critique alters downstream UI quality |
+| **Chew (Ours)** | **Utility + Consistency + Craft** across Direct, Generic, and 3-Critic Panels | Connects multi-perspective design critique with deterministic DOM, WCAG, and saliency grading |
 
 ---
 
-## 2. Expert-Quality Tasks (`tasks/`)
+## 2. Tasks (`tasks/`)
+Our benchmark evaluates four targeted product-design tasks spanning the three pillars:
 
-Each task in `tasks/*.json` specifies a realistic UI scenario with explicit **Primary Targets** (`target_ids`) and **Low-Priority Distractors** (`distractor_ids`) grounded in established UX hierarchy principles:
-
-1. **`task_01_pricing` — SaaS Tiered Pricing Card:** Primary CTA (`#primary-cta`) and recommended tier price (`#primary-price`) must dominate visual fixation over billing footnotes (`#footnote`).
-2. **`task_02_clinical_alert` — High-Density Patient Triage Banner:** Critical allergy/dosage warning (`#critical-alert`) and acknowledgment button (`#ack-btn`) must stand out above dense vitals metadata (`#secondary-meta`).
-3. **`task_03_checkout_flow` — Cluttered E-Commerce Summary:** Final order confirmation (`#place-order-btn`) and total due (`#order-total`) must capture attention over promotional upsells (`#promo-banner`).
-4. *(Add remaining tasks from `tasks/` here with 1-line UX rationale each)*
-
----
-
-## 3. A Grader You Can Trust (`grade.py`)
-
-Our grading pipeline is **100% deterministic code** (no LLM-as-a-judge variance) and runs headless in seconds:
-
-1. **Headless DOM Rendering:** Renders the model's HTML/CSS at a fixed `1280×800` viewport via Playwright and extracts exact rendered bounding boxes (`getBoundingClientRect()`) for all target and distractor IDs.
-2. **Perceptual Saliency Mapping:** Computes a normalized visual saliency heatmap using OpenCV's Spectral Residual algorithm (`StaticSaliencySpectralResidual`) smoothed with a Gaussian kernel to approximate foveal fixation spread.
-3. **Gaze Share & Anti-Gaming Scoring (`0–100`):**
-   * **Target Gaze Share (70 pts):** Fraction of the top-15% fixation hotspot pixels landing inside `target_ids`.
-   * **Above-the-Fold Visibility (30 pts):** Verifies all primary targets render visibly within the initial viewport without scrolling.
-   * **Distractor Penalty (-30 pts max):** Penalizes hotspot leakage onto low-priority footnotes, upsells, or secondary metadata.
-   * **Anti-Gaming Area Guardrail:** Automatically fails (`score = 0`) submissions where target elements exceed 25% of total viewport area (preventing giant full-screen button exploits).
-
-### Calibration & Human Sanity Check (`calibration/`)
-We validated `grade.py` against paired `good.html` vs. `bad.html` reference layouts designed by our team:
-* **Good Visual Hierarchy Reference (`calibration/pricing_good.html`):** **[XX.X] / 100** *(hotspots concentrated on `#primary-cta` and `#primary-price`)*
-* **Poor Visual Hierarchy Reference (`calibration/pricing_bad.html`):** **[XX.X] / 100** *(hotspots scattered across footer clutter)*
+1. **`task_01_utility_persona_swap` (Utility):** Adapts a dense financial/transit interface for an older-adult persona requiring high-contrast legibility, unambiguous primary actions, and forgiving interaction targets.
+2. **`task_02_utility_find_the_flaw` (Utility):** Audits and repairs a flawed checkout interface containing planted UX defects (hidden total price, dead-end error recovery, and keyboard focus traps) without introducing regressions.
+3. **`task_03_consistency_system_extension` (Consistency):** Extends an existing alert/dashboard component kit using strictly defined CSS design tokens (`var(--...)`) and required target IDs (`#critical-alerts-toggle`).
+4. **`task_04_craft_escape_slop` (Craft):** Designs an editorial cultural-event interface governed by strict typographic hierarchy, negative space, and palette restraint—penalizing generic AI gradient clichés.
 
 ---
 
-## 4. Results That Separate Models (`results/summary.json`)
+## 3. Deterministic Grader (`grade.py`) & Critique Pipeline (`run_eval.py`)
+Submissions are rendered headless in Chromium via Playwright at a fixed `1280×800` viewport and graded deterministically across three layers:
 
-*(Replace placeholder values below with your `results/summary.json` outputs)*
-
-| Model | Overall Score (0–100) | Avg. Target Gaze Share | Avg. Distractor Share | Above-the-Fold Rate |
-| :--- | :---: | :---: | :---: | :---: |
-| **Claude 3.5 Sonnet** | **[XX.X]** | [XX.X%] | [X.X%] | [100%] |
-| **GPT-4o** | **[XX.X]** | [XX.X%] | [X.X%] | [100%] |
-| **Gemini 2.5 Flash** | **[XX.X]** | [XX.X%] | [X.X%] | [100%] |
-| **GPT-4o-mini** | **[XX.X]** | [XX.X%] | [X.X%] | [XX%] |
-
-### Visual Comparison (Figma Inspector & Heatmap Overlays)
-* **Figma Interactive Prototype:** `[Paste your public view-only Figma link here]`
-* *(Drop exported PNGs from `results/<model>/<task>/heatmap_overlay.png` or your Figma side-by-side frame into an `assets/` folder and link them here: `![Heatmap Comparison](assets/heatmap_comparison.png)`)*
+- **DOM & Computed-Style Inspection:** Verifies required semantic landmarks, target element visibility/bounding boxes (`getBoundingClientRect()`), keyboard focusability, and strict CSS token usage (`var(--...)`) vs. hardcoded overrides.
+- **Perceptual & Accessibility Checks:** Computes WCAG 2.1 contrast ratios on rendered text/background pairs and analyzes OpenCV visual saliency (`StaticSaliencySpectralResidual`) to confirm primary CTAs dominate visual fixation over distractors.
+- **Critical Failure Gates & Efficiency Accounting:** Flags blocking usability or missing-element violations (`0.0` critical gate) separately from pillar averages, while logging prompt/completion tokens, structured critique issues logged, and wall-clock latency across:
+  - **`A_direct`:** Single-shot HTML generation from the task brief.
+  - **`B_generic_critique`:** Plan $\rightarrow$ generic single-critic review $\rightarrow$ HTML generation.
+  - **`C_specialized_critique`:** Plan $\rightarrow$ structured JSON review from a 3-critic panel (**UX Researcher**, **Design Systems Lead**, **Art Director**) $\rightarrow$ HTML generation.
 
 ---
 
-## 5. Reproducibility & Quickstart
+## 4. Results (`results/summary.json`)
 
-### Local Setup
+| Model | Condition | Overall | Utility | Consistency | Craft | Total Tokens |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `gemini-3.5-flash-lite` | `A_direct` | 65.75 | 67.24 | 75.00 | 55.00 | cached |
+| `gemini-3.5-flash-lite` | `B_generic_critique` | 68.33 | 68.75 | 75.00 | 61.25 | cached |
+| `gemini-3.5-flash-lite` | **`C_specialized_critique`** | **68.62** | 63.36 | 75.00 | **67.50** | cached |
+| `gemini-3.1-flash-lite` | `A_direct` | 65.54 | 57.86 | 75.00 | 63.75 | 4,732 |
+| `gemini-3.1-flash-lite` | **`B_generic_critique`** | **88.08** | **76.74** | **100.00** | **87.50** | 17,018 |
+| `gemini-3.1-flash-lite` | `C_specialized_critique` | 69.18 | 67.55 | 72.50 | 67.50 | 22,835 |
+
+### Key Empirical Findings
+- **Pre-generation critique consistently outperforms one-shot prompting:** Both `B_generic_critique` (+2.58 on `3.5-flash-lite`, +22.54 on `3.1-flash-lite`) and `C_specialized_critique` (+2.87 on `3.5-flash-lite`, +3.64 on `3.1-flash-lite`) beat `A_direct`, lifting `task_01_utility_persona_swap` to **94.55–100.0** and `task_04_craft_escape_slop` to **96.67–100.0**.
+- **Instruction-crowding trade-off on strict system extension (`task_03`):** Five of six runs triggered a critical failure (`0.0`) on `task_03_consistency_system_extension` by omitting `#critical-alerts-toggle`, whereas `gemini-3.1-flash-lite` under `B_generic_critique` preserved `#critical-alerts-toggle` (**68.88** overall, **100.0** Consistency). While `C_specialized_critique` surfaces rich structured design issues (5–6 issues/task, 22 total), verbose multi-critic JSON prompts (22,835 tokens) can crowd out strict DOM ID constraints on compact models compared to concise self-critique (17,018 tokens).
+
+---
+
+## 5. Reproducibility & One-Command Judge Verification
+
+Clone the repository and re-run the deterministic Playwright + OpenCV grader offline against all committed HTML submissions in ~10 seconds (no API key required):
+
 ```bash
-git clone https://github.com/jerryc310/AmazingAILab.git
+git clone [https://github.com/jerryc310/AmazingAILab.git](https://github.com/jerryc310/AmazingAILab.git)
 cd AmazingAILab
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
+python run_eval.py --grade-only
